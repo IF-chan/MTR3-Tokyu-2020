@@ -1,6 +1,5 @@
-"""Run with the original ZIP to include the source/atlas comparison."""
+"""Regression tests for the release pack. Pass the original ZIP to verify all atlases."""
 import base64
-from io import BytesIO
 import json
 import math
 from pathlib import Path
@@ -9,12 +8,29 @@ import sys
 import unittest
 from zipfile import ZipFile
 
-from PIL import Image
-
 PACK = Path(__file__).resolve().parents[1] / '[MTR3] Tokyu 2020 Series'
 ASSETS = PACK / 'assets'
+BODY = ASSETS / 'mtr/tokyu_2020'
 SCRIPTS = ASSETS / 'tokyu2020/scripts'
 SOURCE = None
+
+# Independent of the generator: verify the actual output, including car order.
+COLORS = {'2020': '21A288', '3020': '47B2E6', '6020': 'F98847'}
+EXPECTED = {
+    'tokyu_2020_normal_10': 'H T D T T A T T D E',
+    'tokyu_3020_normal_6': 'H T D T D E',
+    'tokyu_3020_normal_8': 'H T D T T T D E',
+    'tokyu_6020_normal_5': 'H A T D E',
+    'tokyu_6020_normal_7': 'H T D T T D E',
+    'tokyu_6020_normal_7_q1': 'H T Q1 T T D E',
+    'tokyu_6020_normal_7_q2': 'H T Q2 T T D E',
+    'tokyu_6020_mini_4_q1': 'H Q1 T E',
+}
+for series in COLORS:
+    EXPECTED[f'tokyu_{series}_mini_6'] = 'H A T T B E'
+    EXPECTED[f'tokyu_{series}_mini_4'] = 'H A B E'
+    for length in ('normal', 'mini'):
+        EXPECTED[f'tokyu_{series}_{length}_flex'] = ''
 
 
 def load(path):
@@ -25,26 +41,60 @@ def resource(id_):
     return ASSETS / id_.replace(':', '/')
 
 
-class Prototype(unittest.TestCase):
+def strength(filters, car, total):
+    # MTR3 DynamicTrainModel.matchesFilter: exact car beats %1; ties render.
+    result = 0
+    for token in filters.split(','):
+        if token == '%1':
+            result = 2
+        elif token and int(token) in (car, car-total-1):
+            return 3
+    return result
+
+
+def active(parts, car, total):
+    return [p for p in parts if strength(p['whitelisted_cars'], car, total) >=
+            strength(p['blacklisted_cars'], car, total)]
+
+
+def geometry(filename):
+    js = (SCRIPTS / filename).read_text(encoding='utf-8')
+    return {k: json.loads(v) for k, v in re.findall(r'TOKYU_(\w+)_HELPER = new DisplayHelper\((.*?)\);', js, re.S)}
+
+
+class Release(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.trains = load(ASSETS / 'mtr/mtr_custom_resources.json')['custom_trains']
-        cls.train = cls.trains['tokyu_3020_8car_test']
-        cls.model = load(resource(cls.train['model']))
-        cls.texture = resource(cls.train['texture_id'] + '.png')
+        cls.model = load(BODY / 'tokyu_2020.bbmodel')
         cls.groups = {g['name']: g['children'] for g in cls.model['outliner']}
-        cls.props = load(resource(cls.train['model_properties']))
-        cls.cars = {i: [p for p in cls.props['parts'] if p['whitelisted_cars'] == str(i)] for i in range(1,9)}
+        cls.props = {key: load(resource(t['model_properties'])) for key, t in cls.trains.items()}
 
-    def positions(self, car, name):
-        return sorted((z, p['mirror']) for p in self.cars[car] if p['name'] == name for _, z in p['positions'])
-
-    def test_registration_and_model(self):
+    def test_catalogue(self):
         self.assertEqual(load(PACK / 'pack.mcmeta')['pack']['pack_format'], 15)
-        self.assertEqual(set(self.trains), {'tokyu_3020_8car_test', 'tokyu_3020_mini_8car_test'})
-        self.assertEqual(self.train['color'], '47B2E6')
-        self.assertEqual(self.train['script_files'], ['tokyu2020:scripts/led.js'])
-        self.assertEqual([self.props[k] for k in ('length','width','door_max')], [19,2,11])
+        self.assertEqual(set(self.trains), set(EXPECTED))
+        self.assertEqual(len(set(t['name'] for t in self.trains.values())), 20)
+        self.assertEqual({p.stem for p in (BODY/'formations').glob('*.json')}, set(EXPECTED))
+        for old in ('properties_3020_8car.json', 'properties_3020_mini_8car.json'):
+            self.assertFalse((BODY/old).exists())
+        for key, t in self.trains.items():
+            series, mini = key.split('_')[1], '_mini_' in key
+            self.assertEqual(t['color'], COLORS[series])
+            self.assertEqual(t['texture_id'], f'mtr:tokyu_2020/tokyu_{series}')
+            self.assertTrue(resource(t['texture_id']+'.png').is_file())
+            self.assertEqual(resource(t['model']), BODY/'tokyu_2020.bbmodel')
+            self.assertEqual(resource(t['model_properties']), BODY/'formations'/(key+'.json'))
+            self.assertEqual(t['base_train_type'], 'k_train_mini' if mini else 'k_train_small')
+            self.assertEqual([self.props[key][k] for k in ('length','width','door_max')], [9 if mini else 19,2,11])
+            script = key+'.js' if 'Q1' in EXPECTED[key] else ('led_mini.js' if mini else 'led.js')
+            self.assertEqual(t['script_files'], ['tokyu2020:scripts/'+script])
+            self.assertTrue((SCRIPTS/script).is_file())
+            for p in self.props[key]['parts']:
+                self.assertIn(p['name'], self.groups)
+                self.assertNotIn('display', p)
+                self.assertTrue(p['positions'])
+
+    def test_shared_model(self):
         self.assertEqual(self.model['meta']['format_version'], '4.10')
         self.assertEqual(len(self.groups), 38)
         self.assertTrue(all(self.groups.values()))
@@ -54,59 +104,82 @@ class Prototype(unittest.TestCase):
         for e in cubes:
             self.assertEqual(e['shade'], not e.get('mirror_uv', False))
             self.assertTrue(e['visibility'])
-        for p in self.props['parts']:
-            self.assertIn(p['name'], self.groups)
-            self.assertEqual(p['blacklisted_cars'], '%1')
-            self.assertIn(int(p['whitelisted_cars']), self.cars)
-            self.assertNotIn('display', p)
-        self.assertEqual(base64.b64decode(self.model['textures'][0]['source'].split(',')[1]), self.texture.read_bytes())
+        self.assertEqual(base64.b64decode(self.model['textures'][0]['source'].split(',')[1]),
+                         (BODY/'tokyu_6020.png').read_bytes())
 
-    def test_car_ends_pantographs_and_lights(self):
-        double = [(-120,False),(120,True)]
-        expected = [[], double[:1], [], double, double, double[1:], double, []]
-        for i, parts in self.cars.items():
-            self.assertEqual(self.positions(i,'pantograph'), expected[i-1], i)
-            self.assertEqual(len(self.positions(i,'aircon')), 1)
-            for family in ('exterior','interior','handrail'):
-                suffix = '_qseat' if family == 'exterior' and i in (4,5) else ''
-                ends = self.positions(i,'end_'+family+suffix)
-                cabs = self.positions(i,'head_'+family)
-                self.assertEqual(cabs, {1:[(-144,True)],8:[(144,False)]}.get(i, []))
-                self.assertEqual(sorted(z for z,_ in ends+cabs), [-144,144])
-            self.assertEqual(self.positions(i,'side_display'), [(0,False),(0,True)])
-            for name in ('front_display','run_number_display'):
-                self.assertEqual(self.positions(i,name),self.positions(i,'head_exterior'))
-            for p in parts:
-                if p['name'] in ('headlights','tail_lights'):
-                    forward = (p['name']=='headlights') == (i==1)
-                    self.assertEqual(p['render_condition'], 'MOVING_FORWARDS' if forward else 'MOVING_BACKWARDS')
-                if p['name']=='doorlight_on':
-                    self.assertEqual((p['stage'],p['render_condition']),('LIGHTS','DOORS_OPEN'))
+    def check_car(self, key, car, total, role):
+        mini, qseat = '_mini_' in key, role in ('Q1', 'Q2')
+        parts = active(self.props[key]['parts'], car, total)
+        def positions(name):
+            return sorted((z,p['mirror']) for p in parts if p['name']==name for _,z in p['positions'])
+        limit, pole = (64,52) if mini else (144,120)
+        double = [(-pole,False),(pole,True)]
+        self.assertEqual(positions('pantograph'), {'A':double[:1], 'B':double[1:], 'D':double,
+                                                 'Q1':double, 'Q2':double}.get(role, []))
+        self.assertEqual(positions('aircon'), [(0,car!=total)])
+        cabs = ([(-limit,True)] if car==1 else []) + ([(limit,False)] if car==total else [])
+        ends = ([(-limit,False)] if car!=1 else []) + ([(limit,True)] if car!=total else [])
+        for family in ('exterior','interior','handrail'):
+            suffix = '_qseat' if qseat and family=='exterior' else ''
+            self.assertEqual(positions('end_'+family+suffix), ends)
+            self.assertEqual(positions('head_'+family), cabs)
+        self.assertEqual(positions('end_light'), ends)
+        for name in ('front_display','run_number_display','headlights','tail_lights'):
+            self.assertEqual(positions(name), cabs)
+        self.assertEqual(positions('side_display'), [(0,False),(0,True)])
+        windows = [(z,b) for z in ((0,) if mini else (-80,0,80)) for b in (False,True)]
+        doors = [(z,b) for z in ((-40,40) if mini else (-120,-40,40,120)) for b in (False,True)]
+        suffix = '_qseat' if qseat else ''
+        self.assertEqual(positions('window_exterior'+suffix), windows)
+        self.assertEqual(positions('door_exterior'+suffix), doors)
+        for side in ('left','right'):
+            for surface in ('exterior'+suffix,'interior'):
+                self.assertEqual(positions('door_'+side+'_'+surface), doors)
+        self.assertEqual(sum(len(p['positions']) for p in parts if p['door_offset']!='NONE'),4*len(doors))
+        for p in parts:
+            name = p['name']
+            if name in ('headlights','tail_lights'):
+                forward = (name=='headlights') == p['mirror']
+                self.assertEqual(p['render_condition'], 'MOVING_FORWARDS' if forward else 'MOVING_BACKWARDS')
+            if name=='doorlight_on':
+                self.assertEqual((p['stage'],p['render_condition']),('LIGHTS','DOORS_OPEN'))
+            if p['door_offset']!='NONE':
+                self.assertEqual(p['door_offset'], ('LEFT' if p['mirror'] else 'RIGHT') +
+                                 ('_POSITIVE' if name.startswith('door_left_') else '_NEGATIVE'))
+        self.assertEqual(positions('end_seat'), ends if qseat else [])
+        self.assertEqual(positions('window_seat_longitudinal'), windows if role=='Q2' else [])
+        self.assertFalse(positions('window_seat_transverse'))
+        self.assertEqual(any('_qseat' in p['name'] for p in parts), qseat)
 
-    def test_doors_and_windows(self):
-        for i, parts in self.cars.items():
-            suffix = '_qseat' if i in (4,5) else ''
-            self.assertEqual(self.positions(i,'window_exterior'+suffix), [(z,b) for z in (-80,0,80) for b in (False,True)])
-            for side in ('left','right'):
-                for surface in ('exterior'+suffix,'interior'):
-                    name = 'door_'+side+'_'+surface
-                    self.assertEqual(self.positions(i,name),[(z,b) for z in (-120,-40,40,120) for b in (False,True)])
-                    for p in parts:
-                        if p['name']==name:
-                            self.assertEqual(p['door_offset'], ('LEFT' if p['mirror'] else 'RIGHT') + ('_POSITIVE' if side=='left' else '_NEGATIVE'))
-            self.assertEqual(sum(len(p['positions']) for p in parts if p['door_offset']!='NONE'),32)
+    def test_fixed_formations(self):
+        for key, layout in EXPECTED.items():
+            roles = layout.split()
+            for car, role in enumerate(roles,1):
+                with self.subTest(train=key, car=car):
+                    self.check_car(key, car, len(roles), role)
+
+    def test_flexible_formations(self):
+        for key, layout in EXPECTED.items():
+            if layout:
+                continue
+            for total in range(1,17):
+                with self.subTest(train=key, cars=total):
+                    for car in range(1,total+1):
+                        self.check_car(key, car, total, 'T')
 
     def test_qseat_switch(self):
-        q = load(SCRIPTS / 'qseat.json')
-        self.assertEqual(q['car'], 3)
-        for i in self.cars:
-            self.assertEqual(len(self.positions(i,'end_seat')), 2 if i in (4,5) else 0)
-            self.assertEqual(len(self.positions(i,'window_seat_longitudinal')), 6 if i==5 else 0)
-            self.assertFalse(self.positions(i,'window_seat_transverse'))
-        for mode, flips in [('AT_DEPOT',[False,True]),('ON_ROUTE_FORWARDS',[True]),('ON_ROUTE_BACKWARDS',[False])]:
-            name = 'window_seat_' + ('longitudinal' if mode=='AT_DEPOT' else 'transverse')
-            self.assertCountEqual(q['layouts'][mode], [[name,b,z] for b in flips for z in (-80,0,80)])
-        for name, faces in q['meshes'].items():
+        for key, text in EXPECTED.items():
+            if 'Q1' not in text:
+                continue
+            js = (SCRIPTS/(key+'.js')).read_text(encoding='utf-8')
+            q = json.loads(js.split('var TOKYU_Q1_CONFIG = ',1)[1].split(';',1)[0])
+            self.assertEqual(q['car'], text.split().index('Q1'))
+            self.assertEqual(q['texture'], self.trains[key]['texture_id']+'.png')
+            offsets = (0,) if '_mini_' in key else (-80,0,80)
+            for mode, flips in [('AT_DEPOT',[False,True]),('ON_ROUTE_FORWARDS',[True]),('ON_ROUTE_BACKWARDS',[False])]:
+                name = 'window_seat_' + ('longitudinal' if mode=='AT_DEPOT' else 'transverse')
+                self.assertCountEqual(q['layouts'][mode], [[name,b,z] for b in flips for z in offsets])
+        for name, faces in load(SCRIPTS/'qseat.json')['meshes'].items():
             self.assertEqual(len(faces),len(self.groups[name])*6)
             for k in range(0,len(faces),6):
                 cube = faces[k:k+6]
@@ -116,8 +189,7 @@ class Prototype(unittest.TestCase):
                     self.assertGreater(sum((f[j]-center[j])*f[12+j] for j in range(3)),0)
 
     def test_screen_normals(self):
-        js = (SCRIPTS/'led_geometry.js').read_text(encoding='utf-8')
-        configs = {k:json.loads(v) for k,v in re.findall(r'TOKYU_(\w+)_HELPER = new DisplayHelper\((.*?)\);',js,re.S)}
+        configs = geometry('led_geometry.js')
         self.assertEqual(set(configs),{'SIDE','HEAD','TAIL'})
         for name,cfg in configs.items():
             for slot in cfg['slots']:
@@ -133,40 +205,7 @@ class Prototype(unittest.TestCase):
                         self.assertGreater(sign*a[2],9)
                         self.assertGreater(sign*(c[0]-b[0]),0)
 
-    def test_mini_layout(self):
-        train = self.trains['tokyu_3020_mini_8car_test']
-        self.assertEqual(train['base_train_type'], 'k_train_mini')
-        self.assertEqual(train['script_files'], ['tokyu2020:scripts/led_mini.js'])
-        for key in ('model','texture_id','color','door_animation_type'):
-            self.assertEqual(train[key], self.train[key])
-        props = load(resource(train['model_properties']))
-        self.assertEqual([props[k] for k in ('length','width','door_max')], [9,2,11])
-        # Compare each mini car to the corresponding validated normal role.
-        # Car 6 is now a trailer, and car 7 inherits the single B pantograph.
-        source_cars = [1,2,3,4,5,3,6,8]
-        self.assertEqual(len(props['parts']),sum(len(self.cars[i]) for i in source_cars))
-        for i, source in enumerate(source_cars,1):
-            parts = [p for p in props['parts'] if p['whitelisted_cars']==str(i)]
-            self.assertEqual(len(parts),len(self.cars[source]))
-            for actual, original in zip(parts,self.cars[source]):
-                positions = []
-                for x,z in original['positions']:
-                    if abs(z)==80 or (abs(z)==120 and original['name']!='pantograph'):
-                        continue
-                    z = {-144:-64,144:64,-120:-52,120:52}.get(z,z)
-                    positions.append([x,z])
-                self.assertTrue(positions)
-                self.assertEqual(actual,dict(original,positions=positions,whitelisted_cars=str(i)),(i,actual['name']))
-
-    def test_mini_qseat_and_screens(self):
-        entry = (SCRIPTS/'led_mini.js').read_text(encoding='utf-8')
-        placement = json.loads(entry.split('var TOKYU_MINI = ',1)[1].split(';',1)[0])
-        self.assertEqual(placement['car'],3)
-        standard = load(SCRIPTS/'qseat.json')['layouts']
-        self.assertEqual(placement['layouts'],{k:[r for r in rows if r[2]==0] for k,rows in standard.items()})
-        def geometry(filename):
-            js = (SCRIPTS/filename).read_text(encoding='utf-8')
-            return {k:json.loads(v) for k,v in re.findall(r'TOKYU_(\w+)_HELPER = new DisplayHelper\((.*?)\);',js,re.S)}
+    def test_mini_screens(self):
         normal, mini = geometry('led_geometry.js'), geometry('led_geometry_mini.js')
         self.assertEqual(normal['SIDE'], mini['SIDE'])
         for end,shift in [('HEAD',-5),('TAIL',5)]:
@@ -176,24 +215,13 @@ class Prototype(unittest.TestCase):
                         v[2] = round(v[2]+shift,8)
             self.assertEqual(normal[end], mini[end])
 
-    def test_atlas_against_source(self):
+    def test_atlases_against_source(self):
         if not SOURCE:
-            self.skipTest('pass the source ZIP to verify original pixels')
+            self.skipTest('pass the source ZIP to verify original textures')
         with ZipFile(SOURCE) as z:
-            def image(series):
-                return Image.open(BytesIO(z.read('assets/mtr/tokyu_'+series+'.png'))).convert('RGBA')
-            originals = [image('3020'),image('6020')]
-        atlas = Image.open(self.texture).convert('RGBA')
-        self.assertEqual(atlas.size,(2304,2304))
-        cubes = {e['uuid']:e for e in self.model['elements']}
-        for name,ids in self.groups.items():
-            donor = originals[int('seat' in name)]
-            for uid in ids:
-                for face in cubes[uid]['faces'].values():
-                    a,b,c,d = [round(v*4) for v in face['uv']]
-                    if a==c or b==d: continue
-                    box = min(a,c),min(b,d),max(a,c),max(b,d)
-                    self.assertTrue(atlas.crop(box).tobytes()==donor.crop(box).tobytes(),(name,box))
+            for series in COLORS:
+                name = f'tokyu_{series}.png'
+                self.assertTrue((BODY/name).read_bytes()==z.read('assets/mtr/'+name),name)
 
 
 if __name__=='__main__':

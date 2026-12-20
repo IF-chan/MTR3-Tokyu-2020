@@ -1,9 +1,9 @@
 // Only Q1 window seats switch. End seats and the entire Q2 car are native.
 function loadQSeat() {
     var spec = JSON.parse(String(Resources.readString(Resources.id('tokyu2020:scripts/qseat.json'))));
-    var placement = typeof TOKYU_MINI === 'undefined' ? spec : TOKYU_MINI;
+    var placement = TOKYU_Q1_CONFIG;
     var models = {car: placement.car};
-    var texture = Resources.id('mtr:tokyu_2020/tokyu_3020.png');
+    var texture = Resources.id(placement.texture);
     for (var condition in placement.layouts) {
         var builder = new RawMeshBuilder(4, 'exterior', texture);
         var rows = placement.layouts[condition];

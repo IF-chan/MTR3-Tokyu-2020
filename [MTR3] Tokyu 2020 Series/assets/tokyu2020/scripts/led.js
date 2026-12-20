@@ -1,10 +1,10 @@
-// Tokyu 3020 LED and Q1 seat overlay. Requires ANTE 1.1.0 train scripting.
+// Tokyu 2020 / 3020 / 6020 LED and optional Q1 seat overlay (ANTE 1.1.0).
 // Original body model: NonPlayerCharacter. This overlay does not replace it.
 include(Resources.id("mtrsteamloco:scripts/display_helper.js"));
 include(Resources.id(typeof TOKYU_MINI === "undefined"
     ? "tokyu2020:scripts/led_geometry.js" : "tokyu2020:scripts/led_geometry_mini.js"));
 include(Resources.id("tokyu2020:scripts/minecraft_font.js"));
-include(Resources.id("tokyu2020:scripts/qseat.js"));
+if (typeof TOKYU_Q1_CONFIG !== "undefined") include(Resources.id("tokyu2020:scripts/qseat.js"));
 
 var TOKYU_CYCLE_MS = 4000;
 var TOKYU_COLOR = new java.awt.Color(0xFFFFFF);
@@ -87,7 +87,7 @@ function renderTrain(ctx, state, train) {
         state.tail.upload();
         state.lastText = text;
     }
-    drawQSeat(ctx, train, inService(train, liveTrain(train, ctx)));
+    if (typeof TOKYU_Q1_CONFIG !== "undefined") drawQSeat(ctx, train, inService(train, liveTrain(train, ctx)));
     var cars = train.trainCars();
     for (var car = 0; car < cars; car++) ctx.drawCarModel(state.side.model, car, null);
     if (cars > 0) {

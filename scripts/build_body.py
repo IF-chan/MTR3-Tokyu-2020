@@ -1,27 +1,24 @@
-"""Build normal and mini 3020 prototypes from NonPlayerCharacter's MTR4 ZIP (read only)."""
+"""Build the Tokyu 2020/3020/6020 catalogue from NonPlayerCharacter's read-only MTR4 ZIP."""
 import base64
 from collections import defaultdict
-from io import BytesIO
 import json
 import math
 from pathlib import Path
 import sys
 from zipfile import ZipFile
 
-from PIL import Image
+from formations import LINES, catalogue
 
 ROOT = Path(__file__).resolve().parents[1]
 PACK = ROOT / '[MTR3] Tokyu 2020 Series'
 MTR = PACK / 'assets/mtr'
 BODY = MTR / 'tokyu_2020'
 SCRIPTS = PACK / 'assets/tokyu2020/scripts'
-LAYOUT = ('H', 'A', 'T', 'Q1', 'Q2', 'B', 'D', 'E')
-MINI_LAYOUT = ('H', 'A', 'T', 'Q1', 'Q2', 'T', 'B', 'E')
+FORMATIONS = BODY / 'formations'
 ROLES = {
-    'H': '3020_series_cab_forwards', 'E': '3020_series_cab_backwards',
-    'T': '3020_series_trailer', 'D': '3020_series_pantograph_trailer',
-    'A': '3020_series_pantograph_trailer', 'B': '3020_series_pantograph_trailer',
-    'Q1': '6020_series_q_seat_trailer_1', 'Q2': '6020_series_q_seat_trailer_2',
+    'H': 'cab_forwards', 'E': 'cab_backwards', 'T': 'trailer',
+    'A': 'pantograph_trailer', 'B': 'pantograph_trailer', 'D': 'pantograph_trailer',
+    'Q1': 'q_seat_trailer_1', 'Q2': 'q_seat_trailer_2',
 }
 CONDITIONS = {'NORMAL': 'ALL', 'ON_ROUTE_FORWARDS': 'MOVING_FORWARDS',
               'ON_ROUTE_BACKWARDS': 'MOVING_BACKWARDS', 'DOORS_OPENED': 'DOORS_OPEN'}
@@ -50,40 +47,18 @@ def convert_model(archive, model):
         e['shade'] = not e.get('mirror_uv', False)  # MTR3 mirror flag
         e.setdefault('uv_offset', [0, 0])
     model['meta']['format_version'] = '4.10'
-    model['name'] = 'Tokyu 3020 / Q-Seat (MTR3)'
+    model['name'] = 'Tokyu 2020 / 3020 / 6020 (MTR3)'
     for k in ('reference_images', 'timeline_setups', 'unhandled_root_fields'):
         model.pop(k, None)
 
-    # MTR3 uses one atlas per train. Only fill Q-Seat UVs, never replace the
-    # blue 3020 livery or paint over any existing nontransparent pixel.
-    def image(series):
-        return Image.open(BytesIO(archive.read(f'assets/mtr/tokyu_{series}.png'))).convert('RGBA')
-    atlas, donor = image(3020), image(6020)
-    w, h = model['resolution']['width'], model['resolution']['height']
-    scale = atlas.width // w
-    if atlas.size != donor.size or atlas.size != (w * scale, h * scale):
-        raise ValueError('Unexpected atlas size')
-    for name, elements in by_name.items():
-        if 'seat' not in name:
-            continue
-        for e in elements:
-            for face in e['faces'].values():
-                a, b, c, d = (round(n * scale) for n in face['uv'])
-                if a == c or b == d:
-                    continue
-                box = (min(a,c), min(b,d), max(a,c), max(b,d))
-                old, new = atlas.crop(box), donor.crop(box)
-                if old.tobytes() == new.tobytes():
-                    continue
-                if old.getbbox():
-                    raise ValueError(f'Unexpected shared livery UV: {name} {box}')
-                atlas.paste(new, box)
-    data = BytesIO()
-    atlas.save(data, 'PNG')
-    png = data.getvalue()
-    (BODY / 'tokyu_3020.png').write_bytes(png)
-    texture = next(t for t in model['textures'] if t['name'] == 'tokyu_3020.png')
-    texture.update(id='0', relative_path='tokyu_3020.png', visible=True, use_as_default=True,
+    # Q-Seat is now exclusive to 6020. All three original atlases can be used
+    # unchanged; the complete 6020 atlas also previews all groups in Blockbench.
+    for series in LINES:
+        filename = f'tokyu_{series}.png'
+        (BODY / filename).write_bytes(archive.read('assets/mtr/' + filename))
+    png = (BODY / 'tokyu_6020.png').read_bytes()
+    texture = next(t for t in model['textures'] if t['name'] == 'tokyu_6020.png')
+    texture.update(id='0', relative_path='tokyu_6020.png', visible=True, use_as_default=True,
                    source='data:image/png;base64,' + base64.b64encode(png).decode('ascii'))
     model['textures'] = [texture]
     emit(BODY / 'tokyu_2020.bbmodel', model, compact=True)
@@ -103,10 +78,23 @@ def mini_positions(name, points):
     return [dict(q, z=math.copysign(64, q['z'])) if abs(q['z']) == 144 else q for q in points]
 
 
-def build_parts(load, vehicles, groups, layout, *, mini=False):
+def flex_filters(role, name, flip):
+    # The trailer supplies the shared body exactly once, even in a single car.
+    # Replace only the two outward gangways, not the inward ones.
+    if role == 'T':
+        if name.startswith('end_'):
+            return '', '-1' if flip else '1'
+        return '', '-1' if name == 'aircon' else ''
+    if (name.startswith('head_') or name in ('headlights','tail_lights','front_display','run_number_display')
+            or (role == 'E' and name == 'aircon')):
+        return ('1' if role == 'H' else '-1'), '%1'
+    return None
+
+
+def build_parts(load, vehicles, groups, entry):
     parts, dynamic = [], defaultdict(list)
-    for car, role in enumerate(layout, 1):
-        info = vehicles[ROLES[role]]['models'][0]
+    for car, role in enumerate(entry.layout or ('H', 'T', 'E'), 1):
+        info = vehicles[f'{entry.series}_series_{ROLES[role]}']['models'][0]
         props = load(info['modelPropertiesResource'])
         defs = {d['name']: d for d in load(info['positionDefinitionsResource'])['positionDefinitions']}
         for p in props['parts']:
@@ -115,7 +103,10 @@ def build_parts(load, vehicles, groups, layout, *, mini=False):
                     raise ValueError('Missing group: ' + name)
                 for flip, key in enumerate(('positions', 'positionsFlipped')):
                     points = [q for ref in p['positionDefinitions'] for q in defs[ref][key]]
-                    if mini:
+                    filters = (str(car), '%1') if entry.layout else flex_filters(role, name, flip)
+                    if filters is None:
+                        continue
+                    if entry.mini:
                         points = mini_positions(name, points)
                     if not points:
                         continue
@@ -135,10 +126,9 @@ def build_parts(load, vehicles, groups, layout, *, mini=False):
                                       stage='LIGHTS' if p['renderStage'] == 'LIGHT' else p['renderStage'],
                                       skip_rendering_if_too_far=False, render_condition=CONDITIONS[p['condition']],
                                       positions=[[q['x'], q['z']] for q in points],
-                                      whitelisted_cars=str(car), blacklisted_cars='%1'))
-    filename = 'properties_3020_mini_8car.json' if mini else 'properties_3020_8car.json'
-    emit(BODY / filename, dict(transport_mode='TRAIN', length=9 if mini else 19, width=2,
-                               door_max=11, parts=parts))
+                                      whitelisted_cars=filters[0], blacklisted_cars=filters[1]))
+    emit(FORMATIONS / (entry.id + '.json'), dict(transport_mode='TRAIN', length=9 if entry.mini else 19,
+                                                width=2, door_max=11, parts=parts))
     return parts, dynamic
 
 
@@ -174,7 +164,7 @@ def corners(e, face, flip=False, offset=0):
         yield transform(e, point, flip, offset)
 
 
-def build_seats(groups, dynamic, resolution):
+def build_seats(groups, resolution):
     # Cache one bay of each layout. Repetition and 180-degree mirrors are
     # expanded once on resource load, not once per frame or train instance.
     meshes = {}
@@ -191,7 +181,7 @@ def build_seats(groups, dynamic, resolution):
                 coords = [n for p in pts for n in p] + normal(pts) + [u, v, U, V]
                 faces.append([round(n, 8) for n in coords])
         meshes[name] = faces
-    emit(SCRIPTS / 'qseat.json', dict(car=LAYOUT.index('Q1'), meshes=meshes, layouts=dynamic), compact=True)
+    emit(SCRIPTS / 'qseat.json', dict(meshes=meshes), compact=True)
 
 
 def build_led(groups, parts, layout, filename):
@@ -219,46 +209,67 @@ def build_led(groups, parts, layout, filename):
     (SCRIPTS / filename).write_text(js, encoding='utf-8')
 
 
+def script_entry(entry, rows):
+    # Only dynamic Q1 trains should load the seat renderer. The two Q1
+    # placements have distinct entry points, separate from the plain trains.
+    if not rows:
+        return 'led_mini.js' if entry.mini else 'led.js'
+    filename = f'{entry.id}.js'
+    spec = dict(car=entry.layout.index('Q1'), layouts=rows,
+                texture=f'mtr:tokyu_2020/tokyu_{entry.series}.png')
+    wrapper = '// Generated by scripts/build_body.py\n'
+    if entry.mini:
+        wrapper += 'var TOKYU_MINI = true;\n'
+    wrapper += 'var TOKYU_Q1_CONFIG = ' + json.dumps(spec, indent=2) + ';\n'
+    wrapper += 'include(Resources.id("tokyu2020:scripts/led.js"));\n'
+    (SCRIPTS / filename).write_text(wrapper, encoding='utf-8')
+    return filename
+
+
+def registration(entry, cab, script):
+    return dict(name=entry.name, color=cab['color'], description=entry.description,
+                base_train_type='k_train_mini' if entry.mini else 'k_train_small',
+                wikipedia_article=cab['wikipediaArticle'].rstrip('#'),
+                model='mtr:tokyu_2020/tokyu_2020.bbmodel',
+                texture_id=f'mtr:tokyu_2020/tokyu_{entry.series}',
+                model_properties=f'mtr:tokyu_2020/formations/{entry.id}.json',
+                gangway_connection_id='mtr:textures/entity/sp1900', train_barrier_id='',
+                door_animation_type='STANDARD', render_door_overlay=False, rider_offset=0,
+                speed_sound_base_id=cab['legacySpeedSoundBaseResource'], speed_sound_count=cab['legacySpeedSoundCount'],
+                door_sound_base_id=cab['legacyDoorSoundBaseResource'], door_close_sound_time=cab['legacyDoorCloseSoundTime'],
+                accel_sound_at_coast=False, const_playback_speed=False, script_files=['tokyu2020:scripts/' + script])
+
+
 def main(source):
     with ZipFile(source, 'r') as archive:
         def load(id_):
             return json.loads(archive.read('assets/' + id_.replace(':', '/')))
         vehicles = {v['id'].removeprefix('tokyu_'): v for v in load('mtr:mtr_custom_resources.json')['vehicles']}
-        cab = vehicles[ROLES['H']]
-        model = load(cab['models'][0]['modelResource'])
-        BODY.mkdir(parents=True, exist_ok=True)
+        model = load(vehicles['2020_series_cab_forwards']['models'][0]['modelResource'])
+        FORMATIONS.mkdir(parents=True, exist_ok=True)
         SCRIPTS.mkdir(parents=True, exist_ok=True)
         groups = convert_model(archive, model)
-        parts, dynamic = build_parts(load, vehicles, groups, LAYOUT)
-        build_seats(groups, dynamic, model['resolution'])
-        build_led(groups, parts, LAYOUT, 'led_geometry.js')
-        mini_parts, mini_rows = build_parts(load, vehicles, groups, MINI_LAYOUT, mini=True)
-        build_led(groups, mini_parts, MINI_LAYOUT, 'led_geometry_mini.js')
-        # Only the row placements differ; both variants use the same seat meshes.
-        mini_spec = dict(car=MINI_LAYOUT.index('Q1'), layouts=mini_rows)
+        build_seats(groups, model['resolution'])
         (SCRIPTS / 'led_mini.js').write_text(
-            '// Generated by scripts/build_body.py. Reuse the 3020 LED and seat renderer.\n'
-            + 'var TOKYU_MINI = ' + json.dumps(mini_spec, indent=2) + ';\n'
-            + 'include(Resources.id("tokyu2020:scripts/led.js"));\n', encoding='utf-8')
-        train = dict(name='东急 3020 系 · 8 节验证车 (Q-Seat 1+2)', color=cab['color'],
-                     description='Tokyu 3020 | Select 8 cars | H-A-T-Q1-Q2-B-D-E | NonPlayerCharacter | Requires ANTE',
-                     base_train_type='k_train_small', wikipedia_article=cab['wikipediaArticle'].rstrip('#'),
-                     model='mtr:tokyu_2020/tokyu_2020.bbmodel', texture_id='mtr:tokyu_2020/tokyu_3020',
-                     model_properties='mtr:tokyu_2020/properties_3020_8car.json',
-                     gangway_connection_id='mtr:textures/entity/sp1900', train_barrier_id='',
-                     door_animation_type='STANDARD', render_door_overlay=False, rider_offset=0,
-                     speed_sound_base_id=cab['legacySpeedSoundBaseResource'], speed_sound_count=cab['legacySpeedSoundCount'],
-                     door_sound_base_id=cab['legacyDoorSoundBaseResource'], door_close_sound_time=cab['legacyDoorCloseSoundTime'],
-                     accel_sound_at_coast=False, const_playback_speed=False, script_files=['tokyu2020:scripts/led.js'])
-        mini_train = dict(train, name='东急 3020 系 · 迷你 8 节验证车 (Q-Seat 1+2)',
-                          description='Tokyu 3020 Mini | Select 8 cars | H-A-T-Q1-Q2-T-B-E | NonPlayerCharacter | Requires ANTE',
-                          base_train_type='k_train_mini', model_properties='mtr:tokyu_2020/properties_3020_mini_8car.json',
-                          script_files=['tokyu2020:scripts/led_mini.js'])
-        emit(MTR / 'mtr_custom_resources.json', {'custom_trains': {
-            'tokyu_3020_8car_test': train, 'tokyu_3020_mini_8car_test': mini_train}})
+            '// Generated by scripts/build_body.py\nvar TOKYU_MINI = true;\n'
+            'include(Resources.id("tokyu2020:scripts/led.js"));\n', encoding='utf-8')
+        trains = {}
+        # All liveries share the same screen cubes and cab offsets per length.
+        geometry_written = set()
+        for entry in catalogue():
+            parts, rows = build_parts(load, vehicles, groups, entry)
+            if entry.layout and entry.mini not in geometry_written:
+                filename = 'led_geometry_mini.js' if entry.mini else 'led_geometry.js'
+                build_led(groups, parts, entry.layout, filename)
+                geometry_written.add(entry.mini)
+            cab = vehicles[f'{entry.series}_series_cab_forwards']
+            trains[entry.id] = registration(entry, cab, script_entry(entry, rows))
+        emit(MTR / 'mtr_custom_resources.json', {'custom_trains': trains})
         (PACK / 'pack.png').write_bytes(archive.read('pack.png'))
-        emit(PACK / 'pack.mcmeta', {'pack': {'pack_format': 15, 'description': 'Tokyu 2020 Series | 3020 8-car normal + mini | NonPlayerCharacter | MTR3 + ANTE'}})
-        print(f'3020: {len(groups)} groups, {len(model["elements"])} cubes, {len(parts)} normal / {len(mini_parts)} mini rules, {len(mini_rows)} mini Q1 layouts')
+        emit(PACK / 'pack.mcmeta', {'pack': {'pack_format': 15, 'description': 'Tokyu 2020 / 3020 / 6020 | NonPlayerCharacter | MTR3 + ANTE'}})
+        for old in ('properties_3020_8car.json', 'properties_3020_mini_8car.json'):
+            (BODY / old).unlink(missing_ok=True)
+        print(f'Generated {len(trains)} Tokyu formations across {len(LINES)} liveries.')
 
 
 if __name__ == '__main__':

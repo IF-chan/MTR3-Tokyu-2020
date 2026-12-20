@@ -2805,7 +2805,7 @@
       "blacklisted_cars": "%1"
     },
     {
-      "name": "window_exterior_qseat",
+      "name": "window_exterior",
       "mirror": false,
       "door_offset": "NONE",
       "stage": "EXTERIOR",
@@ -2829,7 +2829,7 @@
       "blacklisted_cars": "%1"
     },
     {
-      "name": "window_exterior_qseat",
+      "name": "window_exterior",
       "mirror": true,
       "door_offset": "NONE",
       "stage": "EXTERIOR",
@@ -2901,7 +2901,7 @@
       "blacklisted_cars": "%1"
     },
     {
-      "name": "window_handrail_qseat",
+      "name": "window_handrail",
       "mirror": false,
       "door_offset": "NONE",
       "stage": "INTERIOR",
@@ -2925,7 +2925,7 @@
       "blacklisted_cars": "%1"
     },
     {
-      "name": "window_handrail_qseat",
+      "name": "window_handrail",
       "mirror": true,
       "door_offset": "NONE",
       "stage": "INTERIOR",
@@ -2997,7 +2997,7 @@
       "blacklisted_cars": "%1"
     },
     {
-      "name": "door_exterior_qseat",
+      "name": "door_exterior",
       "mirror": false,
       "door_offset": "NONE",
       "stage": "EXTERIOR",
@@ -3025,7 +3025,7 @@
       "blacklisted_cars": "%1"
     },
     {
-      "name": "door_exterior_qseat",
+      "name": "door_exterior",
       "mirror": true,
       "door_offset": "NONE",
       "stage": "EXTERIOR",
@@ -3221,7 +3221,7 @@
       "blacklisted_cars": "%1"
     },
     {
-      "name": "door_left_exterior_qseat",
+      "name": "door_left_exterior",
       "mirror": false,
       "door_offset": "RIGHT_POSITIVE",
       "stage": "EXTERIOR",
@@ -3249,7 +3249,7 @@
       "blacklisted_cars": "%1"
     },
     {
-      "name": "door_left_exterior_qseat",
+      "name": "door_left_exterior",
       "mirror": true,
       "door_offset": "LEFT_POSITIVE",
       "stage": "EXTERIOR",
@@ -3333,7 +3333,7 @@
       "blacklisted_cars": "%1"
     },
     {
-      "name": "door_right_exterior_qseat",
+      "name": "door_right_exterior",
       "mirror": false,
       "door_offset": "RIGHT_NEGATIVE",
       "stage": "EXTERIOR",
@@ -3361,7 +3361,7 @@
       "blacklisted_cars": "%1"
     },
     {
-      "name": "door_right_exterior_qseat",
+      "name": "door_right_exterior",
       "mirror": true,
       "door_offset": "LEFT_NEGATIVE",
       "stage": "EXTERIOR",
@@ -3445,7 +3445,7 @@
       "blacklisted_cars": "%1"
     },
     {
-      "name": "end_exterior_qseat",
+      "name": "end_exterior",
       "mirror": false,
       "door_offset": "NONE",
       "stage": "EXTERIOR",
@@ -3461,7 +3461,7 @@
       "blacklisted_cars": "%1"
     },
     {
-      "name": "end_exterior_qseat",
+      "name": "end_exterior",
       "mirror": true,
       "door_offset": "NONE",
       "stage": "EXTERIOR",
@@ -3749,1062 +3749,6 @@
       "blacklisted_cars": "%1"
     },
     {
-      "name": "end_seat",
-      "mirror": false,
-      "door_offset": "NONE",
-      "stage": "EXTERIOR",
-      "skip_rendering_if_too_far": false,
-      "render_condition": "ALL",
-      "positions": [
-        [
-          0.0,
-          -144.0
-        ]
-      ],
-      "whitelisted_cars": "4",
-      "blacklisted_cars": "%1"
-    },
-    {
-      "name": "end_seat",
-      "mirror": true,
-      "door_offset": "NONE",
-      "stage": "EXTERIOR",
-      "skip_rendering_if_too_far": false,
-      "render_condition": "ALL",
-      "positions": [
-        [
-          0.0,
-          144.0
-        ]
-      ],
-      "whitelisted_cars": "4",
-      "blacklisted_cars": "%1"
-    },
-    {
-      "name": "window_exterior_qseat",
-      "mirror": false,
-      "door_offset": "NONE",
-      "stage": "EXTERIOR",
-      "skip_rendering_if_too_far": false,
-      "render_condition": "ALL",
-      "positions": [
-        [
-          0.0,
-          -80.0
-        ],
-        [
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          80.0
-        ]
-      ],
-      "whitelisted_cars": "5",
-      "blacklisted_cars": "%1"
-    },
-    {
-      "name": "window_exterior_qseat",
-      "mirror": true,
-      "door_offset": "NONE",
-      "stage": "EXTERIOR",
-      "skip_rendering_if_too_far": false,
-      "render_condition": "ALL",
-      "positions": [
-        [
-          0.0,
-          -80.0
-        ],
-        [
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          80.0
-        ]
-      ],
-      "whitelisted_cars": "5",
-      "blacklisted_cars": "%1"
-    },
-    {
-      "name": "window_interior",
-      "mirror": false,
-      "door_offset": "NONE",
-      "stage": "INTERIOR",
-      "skip_rendering_if_too_far": false,
-      "render_condition": "ALL",
-      "positions": [
-        [
-          0.0,
-          -80.0
-        ],
-        [
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          80.0
-        ]
-      ],
-      "whitelisted_cars": "5",
-      "blacklisted_cars": "%1"
-    },
-    {
-      "name": "window_interior",
-      "mirror": true,
-      "door_offset": "NONE",
-      "stage": "INTERIOR",
-      "skip_rendering_if_too_far": false,
-      "render_condition": "ALL",
-      "positions": [
-        [
-          0.0,
-          -80.0
-        ],
-        [
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          80.0
-        ]
-      ],
-      "whitelisted_cars": "5",
-      "blacklisted_cars": "%1"
-    },
-    {
-      "name": "window_handrail_qseat",
-      "mirror": false,
-      "door_offset": "NONE",
-      "stage": "INTERIOR",
-      "skip_rendering_if_too_far": false,
-      "render_condition": "ALL",
-      "positions": [
-        [
-          0.0,
-          -80.0
-        ],
-        [
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          80.0
-        ]
-      ],
-      "whitelisted_cars": "5",
-      "blacklisted_cars": "%1"
-    },
-    {
-      "name": "window_handrail_qseat",
-      "mirror": true,
-      "door_offset": "NONE",
-      "stage": "INTERIOR",
-      "skip_rendering_if_too_far": false,
-      "render_condition": "ALL",
-      "positions": [
-        [
-          0.0,
-          -80.0
-        ],
-        [
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          80.0
-        ]
-      ],
-      "whitelisted_cars": "5",
-      "blacklisted_cars": "%1"
-    },
-    {
-      "name": "window_light",
-      "mirror": false,
-      "door_offset": "NONE",
-      "stage": "LIGHTS",
-      "skip_rendering_if_too_far": false,
-      "render_condition": "ALL",
-      "positions": [
-        [
-          0.0,
-          -80.0
-        ],
-        [
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          80.0
-        ]
-      ],
-      "whitelisted_cars": "5",
-      "blacklisted_cars": "%1"
-    },
-    {
-      "name": "window_light",
-      "mirror": true,
-      "door_offset": "NONE",
-      "stage": "LIGHTS",
-      "skip_rendering_if_too_far": false,
-      "render_condition": "ALL",
-      "positions": [
-        [
-          0.0,
-          -80.0
-        ],
-        [
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          80.0
-        ]
-      ],
-      "whitelisted_cars": "5",
-      "blacklisted_cars": "%1"
-    },
-    {
-      "name": "door_exterior_qseat",
-      "mirror": false,
-      "door_offset": "NONE",
-      "stage": "EXTERIOR",
-      "skip_rendering_if_too_far": false,
-      "render_condition": "ALL",
-      "positions": [
-        [
-          0.0,
-          -120.0
-        ],
-        [
-          0.0,
-          -40.0
-        ],
-        [
-          0.0,
-          40.0
-        ],
-        [
-          0.0,
-          120.0
-        ]
-      ],
-      "whitelisted_cars": "5",
-      "blacklisted_cars": "%1"
-    },
-    {
-      "name": "door_exterior_qseat",
-      "mirror": true,
-      "door_offset": "NONE",
-      "stage": "EXTERIOR",
-      "skip_rendering_if_too_far": false,
-      "render_condition": "ALL",
-      "positions": [
-        [
-          0.0,
-          -120.0
-        ],
-        [
-          0.0,
-          -40.0
-        ],
-        [
-          0.0,
-          40.0
-        ],
-        [
-          0.0,
-          120.0
-        ]
-      ],
-      "whitelisted_cars": "5",
-      "blacklisted_cars": "%1"
-    },
-    {
-      "name": "door_interior",
-      "mirror": false,
-      "door_offset": "NONE",
-      "stage": "INTERIOR",
-      "skip_rendering_if_too_far": false,
-      "render_condition": "ALL",
-      "positions": [
-        [
-          0.0,
-          -120.0
-        ],
-        [
-          0.0,
-          -40.0
-        ],
-        [
-          0.0,
-          40.0
-        ],
-        [
-          0.0,
-          120.0
-        ]
-      ],
-      "whitelisted_cars": "5",
-      "blacklisted_cars": "%1"
-    },
-    {
-      "name": "door_interior",
-      "mirror": true,
-      "door_offset": "NONE",
-      "stage": "INTERIOR",
-      "skip_rendering_if_too_far": false,
-      "render_condition": "ALL",
-      "positions": [
-        [
-          0.0,
-          -120.0
-        ],
-        [
-          0.0,
-          -40.0
-        ],
-        [
-          0.0,
-          40.0
-        ],
-        [
-          0.0,
-          120.0
-        ]
-      ],
-      "whitelisted_cars": "5",
-      "blacklisted_cars": "%1"
-    },
-    {
-      "name": "door_handrail",
-      "mirror": false,
-      "door_offset": "NONE",
-      "stage": "INTERIOR",
-      "skip_rendering_if_too_far": false,
-      "render_condition": "ALL",
-      "positions": [
-        [
-          0.0,
-          -120.0
-        ],
-        [
-          0.0,
-          -40.0
-        ],
-        [
-          0.0,
-          40.0
-        ],
-        [
-          0.0,
-          120.0
-        ]
-      ],
-      "whitelisted_cars": "5",
-      "blacklisted_cars": "%1"
-    },
-    {
-      "name": "door_handrail",
-      "mirror": true,
-      "door_offset": "NONE",
-      "stage": "INTERIOR",
-      "skip_rendering_if_too_far": false,
-      "render_condition": "ALL",
-      "positions": [
-        [
-          0.0,
-          -120.0
-        ],
-        [
-          0.0,
-          -40.0
-        ],
-        [
-          0.0,
-          40.0
-        ],
-        [
-          0.0,
-          120.0
-        ]
-      ],
-      "whitelisted_cars": "5",
-      "blacklisted_cars": "%1"
-    },
-    {
-      "name": "door_light",
-      "mirror": false,
-      "door_offset": "NONE",
-      "stage": "LIGHTS",
-      "skip_rendering_if_too_far": false,
-      "render_condition": "ALL",
-      "positions": [
-        [
-          0.0,
-          -120.0
-        ],
-        [
-          0.0,
-          -40.0
-        ],
-        [
-          0.0,
-          40.0
-        ],
-        [
-          0.0,
-          120.0
-        ]
-      ],
-      "whitelisted_cars": "5",
-      "blacklisted_cars": "%1"
-    },
-    {
-      "name": "door_light",
-      "mirror": true,
-      "door_offset": "NONE",
-      "stage": "LIGHTS",
-      "skip_rendering_if_too_far": false,
-      "render_condition": "ALL",
-      "positions": [
-        [
-          0.0,
-          -120.0
-        ],
-        [
-          0.0,
-          -40.0
-        ],
-        [
-          0.0,
-          40.0
-        ],
-        [
-          0.0,
-          120.0
-        ]
-      ],
-      "whitelisted_cars": "5",
-      "blacklisted_cars": "%1"
-    },
-    {
-      "name": "door_left_exterior_qseat",
-      "mirror": false,
-      "door_offset": "RIGHT_POSITIVE",
-      "stage": "EXTERIOR",
-      "skip_rendering_if_too_far": false,
-      "render_condition": "ALL",
-      "positions": [
-        [
-          0.0,
-          -120.0
-        ],
-        [
-          0.0,
-          -40.0
-        ],
-        [
-          0.0,
-          40.0
-        ],
-        [
-          0.0,
-          120.0
-        ]
-      ],
-      "whitelisted_cars": "5",
-      "blacklisted_cars": "%1"
-    },
-    {
-      "name": "door_left_exterior_qseat",
-      "mirror": true,
-      "door_offset": "LEFT_POSITIVE",
-      "stage": "EXTERIOR",
-      "skip_rendering_if_too_far": false,
-      "render_condition": "ALL",
-      "positions": [
-        [
-          0.0,
-          -120.0
-        ],
-        [
-          0.0,
-          -40.0
-        ],
-        [
-          0.0,
-          40.0
-        ],
-        [
-          0.0,
-          120.0
-        ]
-      ],
-      "whitelisted_cars": "5",
-      "blacklisted_cars": "%1"
-    },
-    {
-      "name": "door_left_interior",
-      "mirror": false,
-      "door_offset": "RIGHT_POSITIVE",
-      "stage": "INTERIOR",
-      "skip_rendering_if_too_far": false,
-      "render_condition": "ALL",
-      "positions": [
-        [
-          0.0,
-          -120.0
-        ],
-        [
-          0.0,
-          -40.0
-        ],
-        [
-          0.0,
-          40.0
-        ],
-        [
-          0.0,
-          120.0
-        ]
-      ],
-      "whitelisted_cars": "5",
-      "blacklisted_cars": "%1"
-    },
-    {
-      "name": "door_left_interior",
-      "mirror": true,
-      "door_offset": "LEFT_POSITIVE",
-      "stage": "INTERIOR",
-      "skip_rendering_if_too_far": false,
-      "render_condition": "ALL",
-      "positions": [
-        [
-          0.0,
-          -120.0
-        ],
-        [
-          0.0,
-          -40.0
-        ],
-        [
-          0.0,
-          40.0
-        ],
-        [
-          0.0,
-          120.0
-        ]
-      ],
-      "whitelisted_cars": "5",
-      "blacklisted_cars": "%1"
-    },
-    {
-      "name": "door_right_exterior_qseat",
-      "mirror": false,
-      "door_offset": "RIGHT_NEGATIVE",
-      "stage": "EXTERIOR",
-      "skip_rendering_if_too_far": false,
-      "render_condition": "ALL",
-      "positions": [
-        [
-          0.0,
-          -120.0
-        ],
-        [
-          0.0,
-          -40.0
-        ],
-        [
-          0.0,
-          40.0
-        ],
-        [
-          0.0,
-          120.0
-        ]
-      ],
-      "whitelisted_cars": "5",
-      "blacklisted_cars": "%1"
-    },
-    {
-      "name": "door_right_exterior_qseat",
-      "mirror": true,
-      "door_offset": "LEFT_NEGATIVE",
-      "stage": "EXTERIOR",
-      "skip_rendering_if_too_far": false,
-      "render_condition": "ALL",
-      "positions": [
-        [
-          0.0,
-          -120.0
-        ],
-        [
-          0.0,
-          -40.0
-        ],
-        [
-          0.0,
-          40.0
-        ],
-        [
-          0.0,
-          120.0
-        ]
-      ],
-      "whitelisted_cars": "5",
-      "blacklisted_cars": "%1"
-    },
-    {
-      "name": "door_right_interior",
-      "mirror": false,
-      "door_offset": "RIGHT_NEGATIVE",
-      "stage": "INTERIOR",
-      "skip_rendering_if_too_far": false,
-      "render_condition": "ALL",
-      "positions": [
-        [
-          0.0,
-          -120.0
-        ],
-        [
-          0.0,
-          -40.0
-        ],
-        [
-          0.0,
-          40.0
-        ],
-        [
-          0.0,
-          120.0
-        ]
-      ],
-      "whitelisted_cars": "5",
-      "blacklisted_cars": "%1"
-    },
-    {
-      "name": "door_right_interior",
-      "mirror": true,
-      "door_offset": "LEFT_NEGATIVE",
-      "stage": "INTERIOR",
-      "skip_rendering_if_too_far": false,
-      "render_condition": "ALL",
-      "positions": [
-        [
-          0.0,
-          -120.0
-        ],
-        [
-          0.0,
-          -40.0
-        ],
-        [
-          0.0,
-          40.0
-        ],
-        [
-          0.0,
-          120.0
-        ]
-      ],
-      "whitelisted_cars": "5",
-      "blacklisted_cars": "%1"
-    },
-    {
-      "name": "end_exterior_qseat",
-      "mirror": false,
-      "door_offset": "NONE",
-      "stage": "EXTERIOR",
-      "skip_rendering_if_too_far": false,
-      "render_condition": "ALL",
-      "positions": [
-        [
-          0.0,
-          -144.0
-        ]
-      ],
-      "whitelisted_cars": "5",
-      "blacklisted_cars": "%1"
-    },
-    {
-      "name": "end_exterior_qseat",
-      "mirror": true,
-      "door_offset": "NONE",
-      "stage": "EXTERIOR",
-      "skip_rendering_if_too_far": false,
-      "render_condition": "ALL",
-      "positions": [
-        [
-          0.0,
-          144.0
-        ]
-      ],
-      "whitelisted_cars": "5",
-      "blacklisted_cars": "%1"
-    },
-    {
-      "name": "end_interior",
-      "mirror": false,
-      "door_offset": "NONE",
-      "stage": "INTERIOR",
-      "skip_rendering_if_too_far": false,
-      "render_condition": "ALL",
-      "positions": [
-        [
-          0.0,
-          -144.0
-        ]
-      ],
-      "whitelisted_cars": "5",
-      "blacklisted_cars": "%1"
-    },
-    {
-      "name": "end_interior",
-      "mirror": true,
-      "door_offset": "NONE",
-      "stage": "INTERIOR",
-      "skip_rendering_if_too_far": false,
-      "render_condition": "ALL",
-      "positions": [
-        [
-          0.0,
-          144.0
-        ]
-      ],
-      "whitelisted_cars": "5",
-      "blacklisted_cars": "%1"
-    },
-    {
-      "name": "end_handrail",
-      "mirror": false,
-      "door_offset": "NONE",
-      "stage": "INTERIOR",
-      "skip_rendering_if_too_far": false,
-      "render_condition": "ALL",
-      "positions": [
-        [
-          0.0,
-          -144.0
-        ]
-      ],
-      "whitelisted_cars": "5",
-      "blacklisted_cars": "%1"
-    },
-    {
-      "name": "end_handrail",
-      "mirror": true,
-      "door_offset": "NONE",
-      "stage": "INTERIOR",
-      "skip_rendering_if_too_far": false,
-      "render_condition": "ALL",
-      "positions": [
-        [
-          0.0,
-          144.0
-        ]
-      ],
-      "whitelisted_cars": "5",
-      "blacklisted_cars": "%1"
-    },
-    {
-      "name": "end_light",
-      "mirror": false,
-      "door_offset": "NONE",
-      "stage": "LIGHTS",
-      "skip_rendering_if_too_far": false,
-      "render_condition": "ALL",
-      "positions": [
-        [
-          0.0,
-          -144.0
-        ]
-      ],
-      "whitelisted_cars": "5",
-      "blacklisted_cars": "%1"
-    },
-    {
-      "name": "end_light",
-      "mirror": true,
-      "door_offset": "NONE",
-      "stage": "LIGHTS",
-      "skip_rendering_if_too_far": false,
-      "render_condition": "ALL",
-      "positions": [
-        [
-          0.0,
-          144.0
-        ]
-      ],
-      "whitelisted_cars": "5",
-      "blacklisted_cars": "%1"
-    },
-    {
-      "name": "aircon",
-      "mirror": true,
-      "door_offset": "NONE",
-      "stage": "EXTERIOR",
-      "skip_rendering_if_too_far": false,
-      "render_condition": "ALL",
-      "positions": [
-        [
-          0.0,
-          0.0
-        ]
-      ],
-      "whitelisted_cars": "5",
-      "blacklisted_cars": "%1"
-    },
-    {
-      "name": "side_display_base",
-      "mirror": false,
-      "door_offset": "NONE",
-      "stage": "EXTERIOR",
-      "skip_rendering_if_too_far": false,
-      "render_condition": "ALL",
-      "positions": [
-        [
-          0.0,
-          0.0
-        ]
-      ],
-      "whitelisted_cars": "5",
-      "blacklisted_cars": "%1"
-    },
-    {
-      "name": "side_display_base",
-      "mirror": true,
-      "door_offset": "NONE",
-      "stage": "EXTERIOR",
-      "skip_rendering_if_too_far": false,
-      "render_condition": "ALL",
-      "positions": [
-        [
-          0.0,
-          0.0
-        ]
-      ],
-      "whitelisted_cars": "5",
-      "blacklisted_cars": "%1"
-    },
-    {
-      "name": "side_display",
-      "mirror": false,
-      "door_offset": "NONE",
-      "stage": "EXTERIOR",
-      "skip_rendering_if_too_far": false,
-      "render_condition": "ALL",
-      "positions": [
-        [
-          0.0,
-          0.0
-        ]
-      ],
-      "whitelisted_cars": "5",
-      "blacklisted_cars": "%1"
-    },
-    {
-      "name": "side_display",
-      "mirror": true,
-      "door_offset": "NONE",
-      "stage": "EXTERIOR",
-      "skip_rendering_if_too_far": false,
-      "render_condition": "ALL",
-      "positions": [
-        [
-          0.0,
-          0.0
-        ]
-      ],
-      "whitelisted_cars": "5",
-      "blacklisted_cars": "%1"
-    },
-    {
-      "name": "doorlight_off",
-      "mirror": false,
-      "door_offset": "NONE",
-      "stage": "EXTERIOR",
-      "skip_rendering_if_too_far": false,
-      "render_condition": "ALL",
-      "positions": [
-        [
-          0.0,
-          0.0
-        ]
-      ],
-      "whitelisted_cars": "5",
-      "blacklisted_cars": "%1"
-    },
-    {
-      "name": "doorlight_off",
-      "mirror": true,
-      "door_offset": "NONE",
-      "stage": "EXTERIOR",
-      "skip_rendering_if_too_far": false,
-      "render_condition": "ALL",
-      "positions": [
-        [
-          0.0,
-          0.0
-        ]
-      ],
-      "whitelisted_cars": "5",
-      "blacklisted_cars": "%1"
-    },
-    {
-      "name": "doorlight_on",
-      "mirror": false,
-      "door_offset": "NONE",
-      "stage": "LIGHTS",
-      "skip_rendering_if_too_far": false,
-      "render_condition": "DOORS_OPEN",
-      "positions": [
-        [
-          0.0,
-          0.0
-        ]
-      ],
-      "whitelisted_cars": "5",
-      "blacklisted_cars": "%1"
-    },
-    {
-      "name": "doorlight_on",
-      "mirror": true,
-      "door_offset": "NONE",
-      "stage": "LIGHTS",
-      "skip_rendering_if_too_far": false,
-      "render_condition": "DOORS_OPEN",
-      "positions": [
-        [
-          0.0,
-          0.0
-        ]
-      ],
-      "whitelisted_cars": "5",
-      "blacklisted_cars": "%1"
-    },
-    {
-      "name": "pantograph",
-      "mirror": false,
-      "door_offset": "NONE",
-      "stage": "EXTERIOR",
-      "skip_rendering_if_too_far": false,
-      "render_condition": "ALL",
-      "positions": [
-        [
-          0.0,
-          -120.0
-        ]
-      ],
-      "whitelisted_cars": "5",
-      "blacklisted_cars": "%1"
-    },
-    {
-      "name": "pantograph",
-      "mirror": true,
-      "door_offset": "NONE",
-      "stage": "EXTERIOR",
-      "skip_rendering_if_too_far": false,
-      "render_condition": "ALL",
-      "positions": [
-        [
-          0.0,
-          120.0
-        ]
-      ],
-      "whitelisted_cars": "5",
-      "blacklisted_cars": "%1"
-    },
-    {
-      "name": "window_seat_longitudinal",
-      "mirror": false,
-      "door_offset": "NONE",
-      "stage": "EXTERIOR",
-      "skip_rendering_if_too_far": false,
-      "render_condition": "ALL",
-      "positions": [
-        [
-          0.0,
-          -80.0
-        ],
-        [
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          80.0
-        ]
-      ],
-      "whitelisted_cars": "5",
-      "blacklisted_cars": "%1"
-    },
-    {
-      "name": "window_seat_longitudinal",
-      "mirror": true,
-      "door_offset": "NONE",
-      "stage": "EXTERIOR",
-      "skip_rendering_if_too_far": false,
-      "render_condition": "ALL",
-      "positions": [
-        [
-          0.0,
-          -80.0
-        ],
-        [
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          80.0
-        ]
-      ],
-      "whitelisted_cars": "5",
-      "blacklisted_cars": "%1"
-    },
-    {
-      "name": "end_seat",
-      "mirror": false,
-      "door_offset": "NONE",
-      "stage": "EXTERIOR",
-      "skip_rendering_if_too_far": false,
-      "render_condition": "ALL",
-      "positions": [
-        [
-          0.0,
-          -144.0
-        ]
-      ],
-      "whitelisted_cars": "5",
-      "blacklisted_cars": "%1"
-    },
-    {
-      "name": "end_seat",
-      "mirror": true,
-      "door_offset": "NONE",
-      "stage": "EXTERIOR",
-      "skip_rendering_if_too_far": false,
-      "render_condition": "ALL",
-      "positions": [
-        [
-          0.0,
-          144.0
-        ]
-      ],
-      "whitelisted_cars": "5",
-      "blacklisted_cars": "%1"
-    },
-    {
       "name": "window_exterior",
       "mirror": false,
       "door_offset": "NONE",
@@ -4825,7 +3769,7 @@
           80.0
         ]
       ],
-      "whitelisted_cars": "6",
+      "whitelisted_cars": "5",
       "blacklisted_cars": "%1"
     },
     {
@@ -4849,7 +3793,7 @@
           80.0
         ]
       ],
-      "whitelisted_cars": "6",
+      "whitelisted_cars": "5",
       "blacklisted_cars": "%1"
     },
     {
@@ -4873,7 +3817,7 @@
           80.0
         ]
       ],
-      "whitelisted_cars": "6",
+      "whitelisted_cars": "5",
       "blacklisted_cars": "%1"
     },
     {
@@ -4897,7 +3841,7 @@
           80.0
         ]
       ],
-      "whitelisted_cars": "6",
+      "whitelisted_cars": "5",
       "blacklisted_cars": "%1"
     },
     {
@@ -4921,7 +3865,7 @@
           80.0
         ]
       ],
-      "whitelisted_cars": "6",
+      "whitelisted_cars": "5",
       "blacklisted_cars": "%1"
     },
     {
@@ -4945,7 +3889,7 @@
           80.0
         ]
       ],
-      "whitelisted_cars": "6",
+      "whitelisted_cars": "5",
       "blacklisted_cars": "%1"
     },
     {
@@ -4969,7 +3913,7 @@
           80.0
         ]
       ],
-      "whitelisted_cars": "6",
+      "whitelisted_cars": "5",
       "blacklisted_cars": "%1"
     },
     {
@@ -4993,7 +3937,7 @@
           80.0
         ]
       ],
-      "whitelisted_cars": "6",
+      "whitelisted_cars": "5",
       "blacklisted_cars": "%1"
     },
     {
@@ -5021,7 +3965,7 @@
           120.0
         ]
       ],
-      "whitelisted_cars": "6",
+      "whitelisted_cars": "5",
       "blacklisted_cars": "%1"
     },
     {
@@ -5049,7 +3993,7 @@
           120.0
         ]
       ],
-      "whitelisted_cars": "6",
+      "whitelisted_cars": "5",
       "blacklisted_cars": "%1"
     },
     {
@@ -5077,7 +4021,7 @@
           120.0
         ]
       ],
-      "whitelisted_cars": "6",
+      "whitelisted_cars": "5",
       "blacklisted_cars": "%1"
     },
     {
@@ -5105,7 +4049,7 @@
           120.0
         ]
       ],
-      "whitelisted_cars": "6",
+      "whitelisted_cars": "5",
       "blacklisted_cars": "%1"
     },
     {
@@ -5133,7 +4077,7 @@
           120.0
         ]
       ],
-      "whitelisted_cars": "6",
+      "whitelisted_cars": "5",
       "blacklisted_cars": "%1"
     },
     {
@@ -5161,7 +4105,7 @@
           120.0
         ]
       ],
-      "whitelisted_cars": "6",
+      "whitelisted_cars": "5",
       "blacklisted_cars": "%1"
     },
     {
@@ -5189,7 +4133,7 @@
           120.0
         ]
       ],
-      "whitelisted_cars": "6",
+      "whitelisted_cars": "5",
       "blacklisted_cars": "%1"
     },
     {
@@ -5217,7 +4161,7 @@
           120.0
         ]
       ],
-      "whitelisted_cars": "6",
+      "whitelisted_cars": "5",
       "blacklisted_cars": "%1"
     },
     {
@@ -5245,7 +4189,7 @@
           120.0
         ]
       ],
-      "whitelisted_cars": "6",
+      "whitelisted_cars": "5",
       "blacklisted_cars": "%1"
     },
     {
@@ -5273,7 +4217,7 @@
           120.0
         ]
       ],
-      "whitelisted_cars": "6",
+      "whitelisted_cars": "5",
       "blacklisted_cars": "%1"
     },
     {
@@ -5301,7 +4245,7 @@
           120.0
         ]
       ],
-      "whitelisted_cars": "6",
+      "whitelisted_cars": "5",
       "blacklisted_cars": "%1"
     },
     {
@@ -5329,7 +4273,7 @@
           120.0
         ]
       ],
-      "whitelisted_cars": "6",
+      "whitelisted_cars": "5",
       "blacklisted_cars": "%1"
     },
     {
@@ -5357,7 +4301,7 @@
           120.0
         ]
       ],
-      "whitelisted_cars": "6",
+      "whitelisted_cars": "5",
       "blacklisted_cars": "%1"
     },
     {
@@ -5385,7 +4329,7 @@
           120.0
         ]
       ],
-      "whitelisted_cars": "6",
+      "whitelisted_cars": "5",
       "blacklisted_cars": "%1"
     },
     {
@@ -5413,7 +4357,7 @@
           120.0
         ]
       ],
-      "whitelisted_cars": "6",
+      "whitelisted_cars": "5",
       "blacklisted_cars": "%1"
     },
     {
@@ -5441,7 +4385,7 @@
           120.0
         ]
       ],
-      "whitelisted_cars": "6",
+      "whitelisted_cars": "5",
       "blacklisted_cars": "%1"
     },
     {
@@ -5457,23 +4401,7 @@
           -144.0
         ]
       ],
-      "whitelisted_cars": "6",
-      "blacklisted_cars": "%1"
-    },
-    {
-      "name": "end_exterior",
-      "mirror": true,
-      "door_offset": "NONE",
-      "stage": "EXTERIOR",
-      "skip_rendering_if_too_far": false,
-      "render_condition": "ALL",
-      "positions": [
-        [
-          0.0,
-          144.0
-        ]
-      ],
-      "whitelisted_cars": "6",
+      "whitelisted_cars": "5",
       "blacklisted_cars": "%1"
     },
     {
@@ -5489,23 +4417,7 @@
           -144.0
         ]
       ],
-      "whitelisted_cars": "6",
-      "blacklisted_cars": "%1"
-    },
-    {
-      "name": "end_interior",
-      "mirror": true,
-      "door_offset": "NONE",
-      "stage": "INTERIOR",
-      "skip_rendering_if_too_far": false,
-      "render_condition": "ALL",
-      "positions": [
-        [
-          0.0,
-          144.0
-        ]
-      ],
-      "whitelisted_cars": "6",
+      "whitelisted_cars": "5",
       "blacklisted_cars": "%1"
     },
     {
@@ -5521,23 +4433,7 @@
           -144.0
         ]
       ],
-      "whitelisted_cars": "6",
-      "blacklisted_cars": "%1"
-    },
-    {
-      "name": "end_handrail",
-      "mirror": true,
-      "door_offset": "NONE",
-      "stage": "INTERIOR",
-      "skip_rendering_if_too_far": false,
-      "render_condition": "ALL",
-      "positions": [
-        [
-          0.0,
-          144.0
-        ]
-      ],
-      "whitelisted_cars": "6",
+      "whitelisted_cars": "5",
       "blacklisted_cars": "%1"
     },
     {
@@ -5553,1831 +4449,7 @@
           -144.0
         ]
       ],
-      "whitelisted_cars": "6",
-      "blacklisted_cars": "%1"
-    },
-    {
-      "name": "end_light",
-      "mirror": true,
-      "door_offset": "NONE",
-      "stage": "LIGHTS",
-      "skip_rendering_if_too_far": false,
-      "render_condition": "ALL",
-      "positions": [
-        [
-          0.0,
-          144.0
-        ]
-      ],
-      "whitelisted_cars": "6",
-      "blacklisted_cars": "%1"
-    },
-    {
-      "name": "aircon",
-      "mirror": true,
-      "door_offset": "NONE",
-      "stage": "EXTERIOR",
-      "skip_rendering_if_too_far": false,
-      "render_condition": "ALL",
-      "positions": [
-        [
-          0.0,
-          0.0
-        ]
-      ],
-      "whitelisted_cars": "6",
-      "blacklisted_cars": "%1"
-    },
-    {
-      "name": "side_display_base",
-      "mirror": false,
-      "door_offset": "NONE",
-      "stage": "EXTERIOR",
-      "skip_rendering_if_too_far": false,
-      "render_condition": "ALL",
-      "positions": [
-        [
-          0.0,
-          0.0
-        ]
-      ],
-      "whitelisted_cars": "6",
-      "blacklisted_cars": "%1"
-    },
-    {
-      "name": "side_display_base",
-      "mirror": true,
-      "door_offset": "NONE",
-      "stage": "EXTERIOR",
-      "skip_rendering_if_too_far": false,
-      "render_condition": "ALL",
-      "positions": [
-        [
-          0.0,
-          0.0
-        ]
-      ],
-      "whitelisted_cars": "6",
-      "blacklisted_cars": "%1"
-    },
-    {
-      "name": "side_display",
-      "mirror": false,
-      "door_offset": "NONE",
-      "stage": "EXTERIOR",
-      "skip_rendering_if_too_far": false,
-      "render_condition": "ALL",
-      "positions": [
-        [
-          0.0,
-          0.0
-        ]
-      ],
-      "whitelisted_cars": "6",
-      "blacklisted_cars": "%1"
-    },
-    {
-      "name": "side_display",
-      "mirror": true,
-      "door_offset": "NONE",
-      "stage": "EXTERIOR",
-      "skip_rendering_if_too_far": false,
-      "render_condition": "ALL",
-      "positions": [
-        [
-          0.0,
-          0.0
-        ]
-      ],
-      "whitelisted_cars": "6",
-      "blacklisted_cars": "%1"
-    },
-    {
-      "name": "doorlight_off",
-      "mirror": false,
-      "door_offset": "NONE",
-      "stage": "EXTERIOR",
-      "skip_rendering_if_too_far": false,
-      "render_condition": "ALL",
-      "positions": [
-        [
-          0.0,
-          0.0
-        ]
-      ],
-      "whitelisted_cars": "6",
-      "blacklisted_cars": "%1"
-    },
-    {
-      "name": "doorlight_off",
-      "mirror": true,
-      "door_offset": "NONE",
-      "stage": "EXTERIOR",
-      "skip_rendering_if_too_far": false,
-      "render_condition": "ALL",
-      "positions": [
-        [
-          0.0,
-          0.0
-        ]
-      ],
-      "whitelisted_cars": "6",
-      "blacklisted_cars": "%1"
-    },
-    {
-      "name": "doorlight_on",
-      "mirror": false,
-      "door_offset": "NONE",
-      "stage": "LIGHTS",
-      "skip_rendering_if_too_far": false,
-      "render_condition": "DOORS_OPEN",
-      "positions": [
-        [
-          0.0,
-          0.0
-        ]
-      ],
-      "whitelisted_cars": "6",
-      "blacklisted_cars": "%1"
-    },
-    {
-      "name": "doorlight_on",
-      "mirror": true,
-      "door_offset": "NONE",
-      "stage": "LIGHTS",
-      "skip_rendering_if_too_far": false,
-      "render_condition": "DOORS_OPEN",
-      "positions": [
-        [
-          0.0,
-          0.0
-        ]
-      ],
-      "whitelisted_cars": "6",
-      "blacklisted_cars": "%1"
-    },
-    {
-      "name": "pantograph",
-      "mirror": true,
-      "door_offset": "NONE",
-      "stage": "EXTERIOR",
-      "skip_rendering_if_too_far": false,
-      "render_condition": "ALL",
-      "positions": [
-        [
-          0.0,
-          120.0
-        ]
-      ],
-      "whitelisted_cars": "6",
-      "blacklisted_cars": "%1"
-    },
-    {
-      "name": "window_exterior",
-      "mirror": false,
-      "door_offset": "NONE",
-      "stage": "EXTERIOR",
-      "skip_rendering_if_too_far": false,
-      "render_condition": "ALL",
-      "positions": [
-        [
-          0.0,
-          -80.0
-        ],
-        [
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          80.0
-        ]
-      ],
-      "whitelisted_cars": "7",
-      "blacklisted_cars": "%1"
-    },
-    {
-      "name": "window_exterior",
-      "mirror": true,
-      "door_offset": "NONE",
-      "stage": "EXTERIOR",
-      "skip_rendering_if_too_far": false,
-      "render_condition": "ALL",
-      "positions": [
-        [
-          0.0,
-          -80.0
-        ],
-        [
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          80.0
-        ]
-      ],
-      "whitelisted_cars": "7",
-      "blacklisted_cars": "%1"
-    },
-    {
-      "name": "window_interior",
-      "mirror": false,
-      "door_offset": "NONE",
-      "stage": "INTERIOR",
-      "skip_rendering_if_too_far": false,
-      "render_condition": "ALL",
-      "positions": [
-        [
-          0.0,
-          -80.0
-        ],
-        [
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          80.0
-        ]
-      ],
-      "whitelisted_cars": "7",
-      "blacklisted_cars": "%1"
-    },
-    {
-      "name": "window_interior",
-      "mirror": true,
-      "door_offset": "NONE",
-      "stage": "INTERIOR",
-      "skip_rendering_if_too_far": false,
-      "render_condition": "ALL",
-      "positions": [
-        [
-          0.0,
-          -80.0
-        ],
-        [
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          80.0
-        ]
-      ],
-      "whitelisted_cars": "7",
-      "blacklisted_cars": "%1"
-    },
-    {
-      "name": "window_handrail",
-      "mirror": false,
-      "door_offset": "NONE",
-      "stage": "INTERIOR",
-      "skip_rendering_if_too_far": false,
-      "render_condition": "ALL",
-      "positions": [
-        [
-          0.0,
-          -80.0
-        ],
-        [
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          80.0
-        ]
-      ],
-      "whitelisted_cars": "7",
-      "blacklisted_cars": "%1"
-    },
-    {
-      "name": "window_handrail",
-      "mirror": true,
-      "door_offset": "NONE",
-      "stage": "INTERIOR",
-      "skip_rendering_if_too_far": false,
-      "render_condition": "ALL",
-      "positions": [
-        [
-          0.0,
-          -80.0
-        ],
-        [
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          80.0
-        ]
-      ],
-      "whitelisted_cars": "7",
-      "blacklisted_cars": "%1"
-    },
-    {
-      "name": "window_light",
-      "mirror": false,
-      "door_offset": "NONE",
-      "stage": "LIGHTS",
-      "skip_rendering_if_too_far": false,
-      "render_condition": "ALL",
-      "positions": [
-        [
-          0.0,
-          -80.0
-        ],
-        [
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          80.0
-        ]
-      ],
-      "whitelisted_cars": "7",
-      "blacklisted_cars": "%1"
-    },
-    {
-      "name": "window_light",
-      "mirror": true,
-      "door_offset": "NONE",
-      "stage": "LIGHTS",
-      "skip_rendering_if_too_far": false,
-      "render_condition": "ALL",
-      "positions": [
-        [
-          0.0,
-          -80.0
-        ],
-        [
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          80.0
-        ]
-      ],
-      "whitelisted_cars": "7",
-      "blacklisted_cars": "%1"
-    },
-    {
-      "name": "door_exterior",
-      "mirror": false,
-      "door_offset": "NONE",
-      "stage": "EXTERIOR",
-      "skip_rendering_if_too_far": false,
-      "render_condition": "ALL",
-      "positions": [
-        [
-          0.0,
-          -120.0
-        ],
-        [
-          0.0,
-          -40.0
-        ],
-        [
-          0.0,
-          40.0
-        ],
-        [
-          0.0,
-          120.0
-        ]
-      ],
-      "whitelisted_cars": "7",
-      "blacklisted_cars": "%1"
-    },
-    {
-      "name": "door_exterior",
-      "mirror": true,
-      "door_offset": "NONE",
-      "stage": "EXTERIOR",
-      "skip_rendering_if_too_far": false,
-      "render_condition": "ALL",
-      "positions": [
-        [
-          0.0,
-          -120.0
-        ],
-        [
-          0.0,
-          -40.0
-        ],
-        [
-          0.0,
-          40.0
-        ],
-        [
-          0.0,
-          120.0
-        ]
-      ],
-      "whitelisted_cars": "7",
-      "blacklisted_cars": "%1"
-    },
-    {
-      "name": "door_interior",
-      "mirror": false,
-      "door_offset": "NONE",
-      "stage": "INTERIOR",
-      "skip_rendering_if_too_far": false,
-      "render_condition": "ALL",
-      "positions": [
-        [
-          0.0,
-          -120.0
-        ],
-        [
-          0.0,
-          -40.0
-        ],
-        [
-          0.0,
-          40.0
-        ],
-        [
-          0.0,
-          120.0
-        ]
-      ],
-      "whitelisted_cars": "7",
-      "blacklisted_cars": "%1"
-    },
-    {
-      "name": "door_interior",
-      "mirror": true,
-      "door_offset": "NONE",
-      "stage": "INTERIOR",
-      "skip_rendering_if_too_far": false,
-      "render_condition": "ALL",
-      "positions": [
-        [
-          0.0,
-          -120.0
-        ],
-        [
-          0.0,
-          -40.0
-        ],
-        [
-          0.0,
-          40.0
-        ],
-        [
-          0.0,
-          120.0
-        ]
-      ],
-      "whitelisted_cars": "7",
-      "blacklisted_cars": "%1"
-    },
-    {
-      "name": "door_handrail",
-      "mirror": false,
-      "door_offset": "NONE",
-      "stage": "INTERIOR",
-      "skip_rendering_if_too_far": false,
-      "render_condition": "ALL",
-      "positions": [
-        [
-          0.0,
-          -120.0
-        ],
-        [
-          0.0,
-          -40.0
-        ],
-        [
-          0.0,
-          40.0
-        ],
-        [
-          0.0,
-          120.0
-        ]
-      ],
-      "whitelisted_cars": "7",
-      "blacklisted_cars": "%1"
-    },
-    {
-      "name": "door_handrail",
-      "mirror": true,
-      "door_offset": "NONE",
-      "stage": "INTERIOR",
-      "skip_rendering_if_too_far": false,
-      "render_condition": "ALL",
-      "positions": [
-        [
-          0.0,
-          -120.0
-        ],
-        [
-          0.0,
-          -40.0
-        ],
-        [
-          0.0,
-          40.0
-        ],
-        [
-          0.0,
-          120.0
-        ]
-      ],
-      "whitelisted_cars": "7",
-      "blacklisted_cars": "%1"
-    },
-    {
-      "name": "door_light",
-      "mirror": false,
-      "door_offset": "NONE",
-      "stage": "LIGHTS",
-      "skip_rendering_if_too_far": false,
-      "render_condition": "ALL",
-      "positions": [
-        [
-          0.0,
-          -120.0
-        ],
-        [
-          0.0,
-          -40.0
-        ],
-        [
-          0.0,
-          40.0
-        ],
-        [
-          0.0,
-          120.0
-        ]
-      ],
-      "whitelisted_cars": "7",
-      "blacklisted_cars": "%1"
-    },
-    {
-      "name": "door_light",
-      "mirror": true,
-      "door_offset": "NONE",
-      "stage": "LIGHTS",
-      "skip_rendering_if_too_far": false,
-      "render_condition": "ALL",
-      "positions": [
-        [
-          0.0,
-          -120.0
-        ],
-        [
-          0.0,
-          -40.0
-        ],
-        [
-          0.0,
-          40.0
-        ],
-        [
-          0.0,
-          120.0
-        ]
-      ],
-      "whitelisted_cars": "7",
-      "blacklisted_cars": "%1"
-    },
-    {
-      "name": "door_left_exterior",
-      "mirror": false,
-      "door_offset": "RIGHT_POSITIVE",
-      "stage": "EXTERIOR",
-      "skip_rendering_if_too_far": false,
-      "render_condition": "ALL",
-      "positions": [
-        [
-          0.0,
-          -120.0
-        ],
-        [
-          0.0,
-          -40.0
-        ],
-        [
-          0.0,
-          40.0
-        ],
-        [
-          0.0,
-          120.0
-        ]
-      ],
-      "whitelisted_cars": "7",
-      "blacklisted_cars": "%1"
-    },
-    {
-      "name": "door_left_exterior",
-      "mirror": true,
-      "door_offset": "LEFT_POSITIVE",
-      "stage": "EXTERIOR",
-      "skip_rendering_if_too_far": false,
-      "render_condition": "ALL",
-      "positions": [
-        [
-          0.0,
-          -120.0
-        ],
-        [
-          0.0,
-          -40.0
-        ],
-        [
-          0.0,
-          40.0
-        ],
-        [
-          0.0,
-          120.0
-        ]
-      ],
-      "whitelisted_cars": "7",
-      "blacklisted_cars": "%1"
-    },
-    {
-      "name": "door_left_interior",
-      "mirror": false,
-      "door_offset": "RIGHT_POSITIVE",
-      "stage": "INTERIOR",
-      "skip_rendering_if_too_far": false,
-      "render_condition": "ALL",
-      "positions": [
-        [
-          0.0,
-          -120.0
-        ],
-        [
-          0.0,
-          -40.0
-        ],
-        [
-          0.0,
-          40.0
-        ],
-        [
-          0.0,
-          120.0
-        ]
-      ],
-      "whitelisted_cars": "7",
-      "blacklisted_cars": "%1"
-    },
-    {
-      "name": "door_left_interior",
-      "mirror": true,
-      "door_offset": "LEFT_POSITIVE",
-      "stage": "INTERIOR",
-      "skip_rendering_if_too_far": false,
-      "render_condition": "ALL",
-      "positions": [
-        [
-          0.0,
-          -120.0
-        ],
-        [
-          0.0,
-          -40.0
-        ],
-        [
-          0.0,
-          40.0
-        ],
-        [
-          0.0,
-          120.0
-        ]
-      ],
-      "whitelisted_cars": "7",
-      "blacklisted_cars": "%1"
-    },
-    {
-      "name": "door_right_exterior",
-      "mirror": false,
-      "door_offset": "RIGHT_NEGATIVE",
-      "stage": "EXTERIOR",
-      "skip_rendering_if_too_far": false,
-      "render_condition": "ALL",
-      "positions": [
-        [
-          0.0,
-          -120.0
-        ],
-        [
-          0.0,
-          -40.0
-        ],
-        [
-          0.0,
-          40.0
-        ],
-        [
-          0.0,
-          120.0
-        ]
-      ],
-      "whitelisted_cars": "7",
-      "blacklisted_cars": "%1"
-    },
-    {
-      "name": "door_right_exterior",
-      "mirror": true,
-      "door_offset": "LEFT_NEGATIVE",
-      "stage": "EXTERIOR",
-      "skip_rendering_if_too_far": false,
-      "render_condition": "ALL",
-      "positions": [
-        [
-          0.0,
-          -120.0
-        ],
-        [
-          0.0,
-          -40.0
-        ],
-        [
-          0.0,
-          40.0
-        ],
-        [
-          0.0,
-          120.0
-        ]
-      ],
-      "whitelisted_cars": "7",
-      "blacklisted_cars": "%1"
-    },
-    {
-      "name": "door_right_interior",
-      "mirror": false,
-      "door_offset": "RIGHT_NEGATIVE",
-      "stage": "INTERIOR",
-      "skip_rendering_if_too_far": false,
-      "render_condition": "ALL",
-      "positions": [
-        [
-          0.0,
-          -120.0
-        ],
-        [
-          0.0,
-          -40.0
-        ],
-        [
-          0.0,
-          40.0
-        ],
-        [
-          0.0,
-          120.0
-        ]
-      ],
-      "whitelisted_cars": "7",
-      "blacklisted_cars": "%1"
-    },
-    {
-      "name": "door_right_interior",
-      "mirror": true,
-      "door_offset": "LEFT_NEGATIVE",
-      "stage": "INTERIOR",
-      "skip_rendering_if_too_far": false,
-      "render_condition": "ALL",
-      "positions": [
-        [
-          0.0,
-          -120.0
-        ],
-        [
-          0.0,
-          -40.0
-        ],
-        [
-          0.0,
-          40.0
-        ],
-        [
-          0.0,
-          120.0
-        ]
-      ],
-      "whitelisted_cars": "7",
-      "blacklisted_cars": "%1"
-    },
-    {
-      "name": "end_exterior",
-      "mirror": false,
-      "door_offset": "NONE",
-      "stage": "EXTERIOR",
-      "skip_rendering_if_too_far": false,
-      "render_condition": "ALL",
-      "positions": [
-        [
-          0.0,
-          -144.0
-        ]
-      ],
-      "whitelisted_cars": "7",
-      "blacklisted_cars": "%1"
-    },
-    {
-      "name": "end_exterior",
-      "mirror": true,
-      "door_offset": "NONE",
-      "stage": "EXTERIOR",
-      "skip_rendering_if_too_far": false,
-      "render_condition": "ALL",
-      "positions": [
-        [
-          0.0,
-          144.0
-        ]
-      ],
-      "whitelisted_cars": "7",
-      "blacklisted_cars": "%1"
-    },
-    {
-      "name": "end_interior",
-      "mirror": false,
-      "door_offset": "NONE",
-      "stage": "INTERIOR",
-      "skip_rendering_if_too_far": false,
-      "render_condition": "ALL",
-      "positions": [
-        [
-          0.0,
-          -144.0
-        ]
-      ],
-      "whitelisted_cars": "7",
-      "blacklisted_cars": "%1"
-    },
-    {
-      "name": "end_interior",
-      "mirror": true,
-      "door_offset": "NONE",
-      "stage": "INTERIOR",
-      "skip_rendering_if_too_far": false,
-      "render_condition": "ALL",
-      "positions": [
-        [
-          0.0,
-          144.0
-        ]
-      ],
-      "whitelisted_cars": "7",
-      "blacklisted_cars": "%1"
-    },
-    {
-      "name": "end_handrail",
-      "mirror": false,
-      "door_offset": "NONE",
-      "stage": "INTERIOR",
-      "skip_rendering_if_too_far": false,
-      "render_condition": "ALL",
-      "positions": [
-        [
-          0.0,
-          -144.0
-        ]
-      ],
-      "whitelisted_cars": "7",
-      "blacklisted_cars": "%1"
-    },
-    {
-      "name": "end_handrail",
-      "mirror": true,
-      "door_offset": "NONE",
-      "stage": "INTERIOR",
-      "skip_rendering_if_too_far": false,
-      "render_condition": "ALL",
-      "positions": [
-        [
-          0.0,
-          144.0
-        ]
-      ],
-      "whitelisted_cars": "7",
-      "blacklisted_cars": "%1"
-    },
-    {
-      "name": "end_light",
-      "mirror": false,
-      "door_offset": "NONE",
-      "stage": "LIGHTS",
-      "skip_rendering_if_too_far": false,
-      "render_condition": "ALL",
-      "positions": [
-        [
-          0.0,
-          -144.0
-        ]
-      ],
-      "whitelisted_cars": "7",
-      "blacklisted_cars": "%1"
-    },
-    {
-      "name": "end_light",
-      "mirror": true,
-      "door_offset": "NONE",
-      "stage": "LIGHTS",
-      "skip_rendering_if_too_far": false,
-      "render_condition": "ALL",
-      "positions": [
-        [
-          0.0,
-          144.0
-        ]
-      ],
-      "whitelisted_cars": "7",
-      "blacklisted_cars": "%1"
-    },
-    {
-      "name": "aircon",
-      "mirror": true,
-      "door_offset": "NONE",
-      "stage": "EXTERIOR",
-      "skip_rendering_if_too_far": false,
-      "render_condition": "ALL",
-      "positions": [
-        [
-          0.0,
-          0.0
-        ]
-      ],
-      "whitelisted_cars": "7",
-      "blacklisted_cars": "%1"
-    },
-    {
-      "name": "side_display_base",
-      "mirror": false,
-      "door_offset": "NONE",
-      "stage": "EXTERIOR",
-      "skip_rendering_if_too_far": false,
-      "render_condition": "ALL",
-      "positions": [
-        [
-          0.0,
-          0.0
-        ]
-      ],
-      "whitelisted_cars": "7",
-      "blacklisted_cars": "%1"
-    },
-    {
-      "name": "side_display_base",
-      "mirror": true,
-      "door_offset": "NONE",
-      "stage": "EXTERIOR",
-      "skip_rendering_if_too_far": false,
-      "render_condition": "ALL",
-      "positions": [
-        [
-          0.0,
-          0.0
-        ]
-      ],
-      "whitelisted_cars": "7",
-      "blacklisted_cars": "%1"
-    },
-    {
-      "name": "side_display",
-      "mirror": false,
-      "door_offset": "NONE",
-      "stage": "EXTERIOR",
-      "skip_rendering_if_too_far": false,
-      "render_condition": "ALL",
-      "positions": [
-        [
-          0.0,
-          0.0
-        ]
-      ],
-      "whitelisted_cars": "7",
-      "blacklisted_cars": "%1"
-    },
-    {
-      "name": "side_display",
-      "mirror": true,
-      "door_offset": "NONE",
-      "stage": "EXTERIOR",
-      "skip_rendering_if_too_far": false,
-      "render_condition": "ALL",
-      "positions": [
-        [
-          0.0,
-          0.0
-        ]
-      ],
-      "whitelisted_cars": "7",
-      "blacklisted_cars": "%1"
-    },
-    {
-      "name": "doorlight_off",
-      "mirror": false,
-      "door_offset": "NONE",
-      "stage": "EXTERIOR",
-      "skip_rendering_if_too_far": false,
-      "render_condition": "ALL",
-      "positions": [
-        [
-          0.0,
-          0.0
-        ]
-      ],
-      "whitelisted_cars": "7",
-      "blacklisted_cars": "%1"
-    },
-    {
-      "name": "doorlight_off",
-      "mirror": true,
-      "door_offset": "NONE",
-      "stage": "EXTERIOR",
-      "skip_rendering_if_too_far": false,
-      "render_condition": "ALL",
-      "positions": [
-        [
-          0.0,
-          0.0
-        ]
-      ],
-      "whitelisted_cars": "7",
-      "blacklisted_cars": "%1"
-    },
-    {
-      "name": "doorlight_on",
-      "mirror": false,
-      "door_offset": "NONE",
-      "stage": "LIGHTS",
-      "skip_rendering_if_too_far": false,
-      "render_condition": "DOORS_OPEN",
-      "positions": [
-        [
-          0.0,
-          0.0
-        ]
-      ],
-      "whitelisted_cars": "7",
-      "blacklisted_cars": "%1"
-    },
-    {
-      "name": "doorlight_on",
-      "mirror": true,
-      "door_offset": "NONE",
-      "stage": "LIGHTS",
-      "skip_rendering_if_too_far": false,
-      "render_condition": "DOORS_OPEN",
-      "positions": [
-        [
-          0.0,
-          0.0
-        ]
-      ],
-      "whitelisted_cars": "7",
-      "blacklisted_cars": "%1"
-    },
-    {
-      "name": "pantograph",
-      "mirror": false,
-      "door_offset": "NONE",
-      "stage": "EXTERIOR",
-      "skip_rendering_if_too_far": false,
-      "render_condition": "ALL",
-      "positions": [
-        [
-          0.0,
-          -120.0
-        ]
-      ],
-      "whitelisted_cars": "7",
-      "blacklisted_cars": "%1"
-    },
-    {
-      "name": "pantograph",
-      "mirror": true,
-      "door_offset": "NONE",
-      "stage": "EXTERIOR",
-      "skip_rendering_if_too_far": false,
-      "render_condition": "ALL",
-      "positions": [
-        [
-          0.0,
-          120.0
-        ]
-      ],
-      "whitelisted_cars": "7",
-      "blacklisted_cars": "%1"
-    },
-    {
-      "name": "window_exterior",
-      "mirror": false,
-      "door_offset": "NONE",
-      "stage": "EXTERIOR",
-      "skip_rendering_if_too_far": false,
-      "render_condition": "ALL",
-      "positions": [
-        [
-          0.0,
-          -80.0
-        ],
-        [
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          80.0
-        ]
-      ],
-      "whitelisted_cars": "8",
-      "blacklisted_cars": "%1"
-    },
-    {
-      "name": "window_exterior",
-      "mirror": true,
-      "door_offset": "NONE",
-      "stage": "EXTERIOR",
-      "skip_rendering_if_too_far": false,
-      "render_condition": "ALL",
-      "positions": [
-        [
-          0.0,
-          -80.0
-        ],
-        [
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          80.0
-        ]
-      ],
-      "whitelisted_cars": "8",
-      "blacklisted_cars": "%1"
-    },
-    {
-      "name": "window_interior",
-      "mirror": false,
-      "door_offset": "NONE",
-      "stage": "INTERIOR",
-      "skip_rendering_if_too_far": false,
-      "render_condition": "ALL",
-      "positions": [
-        [
-          0.0,
-          -80.0
-        ],
-        [
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          80.0
-        ]
-      ],
-      "whitelisted_cars": "8",
-      "blacklisted_cars": "%1"
-    },
-    {
-      "name": "window_interior",
-      "mirror": true,
-      "door_offset": "NONE",
-      "stage": "INTERIOR",
-      "skip_rendering_if_too_far": false,
-      "render_condition": "ALL",
-      "positions": [
-        [
-          0.0,
-          -80.0
-        ],
-        [
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          80.0
-        ]
-      ],
-      "whitelisted_cars": "8",
-      "blacklisted_cars": "%1"
-    },
-    {
-      "name": "window_handrail",
-      "mirror": false,
-      "door_offset": "NONE",
-      "stage": "INTERIOR",
-      "skip_rendering_if_too_far": false,
-      "render_condition": "ALL",
-      "positions": [
-        [
-          0.0,
-          -80.0
-        ],
-        [
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          80.0
-        ]
-      ],
-      "whitelisted_cars": "8",
-      "blacklisted_cars": "%1"
-    },
-    {
-      "name": "window_handrail",
-      "mirror": true,
-      "door_offset": "NONE",
-      "stage": "INTERIOR",
-      "skip_rendering_if_too_far": false,
-      "render_condition": "ALL",
-      "positions": [
-        [
-          0.0,
-          -80.0
-        ],
-        [
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          80.0
-        ]
-      ],
-      "whitelisted_cars": "8",
-      "blacklisted_cars": "%1"
-    },
-    {
-      "name": "window_light",
-      "mirror": false,
-      "door_offset": "NONE",
-      "stage": "LIGHTS",
-      "skip_rendering_if_too_far": false,
-      "render_condition": "ALL",
-      "positions": [
-        [
-          0.0,
-          -80.0
-        ],
-        [
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          80.0
-        ]
-      ],
-      "whitelisted_cars": "8",
-      "blacklisted_cars": "%1"
-    },
-    {
-      "name": "window_light",
-      "mirror": true,
-      "door_offset": "NONE",
-      "stage": "LIGHTS",
-      "skip_rendering_if_too_far": false,
-      "render_condition": "ALL",
-      "positions": [
-        [
-          0.0,
-          -80.0
-        ],
-        [
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          80.0
-        ]
-      ],
-      "whitelisted_cars": "8",
-      "blacklisted_cars": "%1"
-    },
-    {
-      "name": "door_exterior",
-      "mirror": false,
-      "door_offset": "NONE",
-      "stage": "EXTERIOR",
-      "skip_rendering_if_too_far": false,
-      "render_condition": "ALL",
-      "positions": [
-        [
-          0.0,
-          -120.0
-        ],
-        [
-          0.0,
-          -40.0
-        ],
-        [
-          0.0,
-          40.0
-        ],
-        [
-          0.0,
-          120.0
-        ]
-      ],
-      "whitelisted_cars": "8",
-      "blacklisted_cars": "%1"
-    },
-    {
-      "name": "door_exterior",
-      "mirror": true,
-      "door_offset": "NONE",
-      "stage": "EXTERIOR",
-      "skip_rendering_if_too_far": false,
-      "render_condition": "ALL",
-      "positions": [
-        [
-          0.0,
-          -120.0
-        ],
-        [
-          0.0,
-          -40.0
-        ],
-        [
-          0.0,
-          40.0
-        ],
-        [
-          0.0,
-          120.0
-        ]
-      ],
-      "whitelisted_cars": "8",
-      "blacklisted_cars": "%1"
-    },
-    {
-      "name": "door_interior",
-      "mirror": false,
-      "door_offset": "NONE",
-      "stage": "INTERIOR",
-      "skip_rendering_if_too_far": false,
-      "render_condition": "ALL",
-      "positions": [
-        [
-          0.0,
-          -120.0
-        ],
-        [
-          0.0,
-          -40.0
-        ],
-        [
-          0.0,
-          40.0
-        ],
-        [
-          0.0,
-          120.0
-        ]
-      ],
-      "whitelisted_cars": "8",
-      "blacklisted_cars": "%1"
-    },
-    {
-      "name": "door_interior",
-      "mirror": true,
-      "door_offset": "NONE",
-      "stage": "INTERIOR",
-      "skip_rendering_if_too_far": false,
-      "render_condition": "ALL",
-      "positions": [
-        [
-          0.0,
-          -120.0
-        ],
-        [
-          0.0,
-          -40.0
-        ],
-        [
-          0.0,
-          40.0
-        ],
-        [
-          0.0,
-          120.0
-        ]
-      ],
-      "whitelisted_cars": "8",
-      "blacklisted_cars": "%1"
-    },
-    {
-      "name": "door_handrail",
-      "mirror": false,
-      "door_offset": "NONE",
-      "stage": "INTERIOR",
-      "skip_rendering_if_too_far": false,
-      "render_condition": "ALL",
-      "positions": [
-        [
-          0.0,
-          -120.0
-        ],
-        [
-          0.0,
-          -40.0
-        ],
-        [
-          0.0,
-          40.0
-        ],
-        [
-          0.0,
-          120.0
-        ]
-      ],
-      "whitelisted_cars": "8",
-      "blacklisted_cars": "%1"
-    },
-    {
-      "name": "door_handrail",
-      "mirror": true,
-      "door_offset": "NONE",
-      "stage": "INTERIOR",
-      "skip_rendering_if_too_far": false,
-      "render_condition": "ALL",
-      "positions": [
-        [
-          0.0,
-          -120.0
-        ],
-        [
-          0.0,
-          -40.0
-        ],
-        [
-          0.0,
-          40.0
-        ],
-        [
-          0.0,
-          120.0
-        ]
-      ],
-      "whitelisted_cars": "8",
-      "blacklisted_cars": "%1"
-    },
-    {
-      "name": "door_light",
-      "mirror": false,
-      "door_offset": "NONE",
-      "stage": "LIGHTS",
-      "skip_rendering_if_too_far": false,
-      "render_condition": "ALL",
-      "positions": [
-        [
-          0.0,
-          -120.0
-        ],
-        [
-          0.0,
-          -40.0
-        ],
-        [
-          0.0,
-          40.0
-        ],
-        [
-          0.0,
-          120.0
-        ]
-      ],
-      "whitelisted_cars": "8",
-      "blacklisted_cars": "%1"
-    },
-    {
-      "name": "door_light",
-      "mirror": true,
-      "door_offset": "NONE",
-      "stage": "LIGHTS",
-      "skip_rendering_if_too_far": false,
-      "render_condition": "ALL",
-      "positions": [
-        [
-          0.0,
-          -120.0
-        ],
-        [
-          0.0,
-          -40.0
-        ],
-        [
-          0.0,
-          40.0
-        ],
-        [
-          0.0,
-          120.0
-        ]
-      ],
-      "whitelisted_cars": "8",
-      "blacklisted_cars": "%1"
-    },
-    {
-      "name": "door_left_exterior",
-      "mirror": false,
-      "door_offset": "RIGHT_POSITIVE",
-      "stage": "EXTERIOR",
-      "skip_rendering_if_too_far": false,
-      "render_condition": "ALL",
-      "positions": [
-        [
-          0.0,
-          -120.0
-        ],
-        [
-          0.0,
-          -40.0
-        ],
-        [
-          0.0,
-          40.0
-        ],
-        [
-          0.0,
-          120.0
-        ]
-      ],
-      "whitelisted_cars": "8",
-      "blacklisted_cars": "%1"
-    },
-    {
-      "name": "door_left_exterior",
-      "mirror": true,
-      "door_offset": "LEFT_POSITIVE",
-      "stage": "EXTERIOR",
-      "skip_rendering_if_too_far": false,
-      "render_condition": "ALL",
-      "positions": [
-        [
-          0.0,
-          -120.0
-        ],
-        [
-          0.0,
-          -40.0
-        ],
-        [
-          0.0,
-          40.0
-        ],
-        [
-          0.0,
-          120.0
-        ]
-      ],
-      "whitelisted_cars": "8",
-      "blacklisted_cars": "%1"
-    },
-    {
-      "name": "door_left_interior",
-      "mirror": false,
-      "door_offset": "RIGHT_POSITIVE",
-      "stage": "INTERIOR",
-      "skip_rendering_if_too_far": false,
-      "render_condition": "ALL",
-      "positions": [
-        [
-          0.0,
-          -120.0
-        ],
-        [
-          0.0,
-          -40.0
-        ],
-        [
-          0.0,
-          40.0
-        ],
-        [
-          0.0,
-          120.0
-        ]
-      ],
-      "whitelisted_cars": "8",
-      "blacklisted_cars": "%1"
-    },
-    {
-      "name": "door_left_interior",
-      "mirror": true,
-      "door_offset": "LEFT_POSITIVE",
-      "stage": "INTERIOR",
-      "skip_rendering_if_too_far": false,
-      "render_condition": "ALL",
-      "positions": [
-        [
-          0.0,
-          -120.0
-        ],
-        [
-          0.0,
-          -40.0
-        ],
-        [
-          0.0,
-          40.0
-        ],
-        [
-          0.0,
-          120.0
-        ]
-      ],
-      "whitelisted_cars": "8",
-      "blacklisted_cars": "%1"
-    },
-    {
-      "name": "door_right_exterior",
-      "mirror": false,
-      "door_offset": "RIGHT_NEGATIVE",
-      "stage": "EXTERIOR",
-      "skip_rendering_if_too_far": false,
-      "render_condition": "ALL",
-      "positions": [
-        [
-          0.0,
-          -120.0
-        ],
-        [
-          0.0,
-          -40.0
-        ],
-        [
-          0.0,
-          40.0
-        ],
-        [
-          0.0,
-          120.0
-        ]
-      ],
-      "whitelisted_cars": "8",
-      "blacklisted_cars": "%1"
-    },
-    {
-      "name": "door_right_exterior",
-      "mirror": true,
-      "door_offset": "LEFT_NEGATIVE",
-      "stage": "EXTERIOR",
-      "skip_rendering_if_too_far": false,
-      "render_condition": "ALL",
-      "positions": [
-        [
-          0.0,
-          -120.0
-        ],
-        [
-          0.0,
-          -40.0
-        ],
-        [
-          0.0,
-          40.0
-        ],
-        [
-          0.0,
-          120.0
-        ]
-      ],
-      "whitelisted_cars": "8",
-      "blacklisted_cars": "%1"
-    },
-    {
-      "name": "door_right_interior",
-      "mirror": false,
-      "door_offset": "RIGHT_NEGATIVE",
-      "stage": "INTERIOR",
-      "skip_rendering_if_too_far": false,
-      "render_condition": "ALL",
-      "positions": [
-        [
-          0.0,
-          -120.0
-        ],
-        [
-          0.0,
-          -40.0
-        ],
-        [
-          0.0,
-          40.0
-        ],
-        [
-          0.0,
-          120.0
-        ]
-      ],
-      "whitelisted_cars": "8",
-      "blacklisted_cars": "%1"
-    },
-    {
-      "name": "door_right_interior",
-      "mirror": true,
-      "door_offset": "LEFT_NEGATIVE",
-      "stage": "INTERIOR",
-      "skip_rendering_if_too_far": false,
-      "render_condition": "ALL",
-      "positions": [
-        [
-          0.0,
-          -120.0
-        ],
-        [
-          0.0,
-          -40.0
-        ],
-        [
-          0.0,
-          40.0
-        ],
-        [
-          0.0,
-          120.0
-        ]
-      ],
-      "whitelisted_cars": "8",
-      "blacklisted_cars": "%1"
-    },
-    {
-      "name": "end_exterior",
-      "mirror": false,
-      "door_offset": "NONE",
-      "stage": "EXTERIOR",
-      "skip_rendering_if_too_far": false,
-      "render_condition": "ALL",
-      "positions": [
-        [
-          0.0,
-          -144.0
-        ]
-      ],
-      "whitelisted_cars": "8",
-      "blacklisted_cars": "%1"
-    },
-    {
-      "name": "end_interior",
-      "mirror": false,
-      "door_offset": "NONE",
-      "stage": "INTERIOR",
-      "skip_rendering_if_too_far": false,
-      "render_condition": "ALL",
-      "positions": [
-        [
-          0.0,
-          -144.0
-        ]
-      ],
-      "whitelisted_cars": "8",
-      "blacklisted_cars": "%1"
-    },
-    {
-      "name": "end_handrail",
-      "mirror": false,
-      "door_offset": "NONE",
-      "stage": "INTERIOR",
-      "skip_rendering_if_too_far": false,
-      "render_condition": "ALL",
-      "positions": [
-        [
-          0.0,
-          -144.0
-        ]
-      ],
-      "whitelisted_cars": "8",
-      "blacklisted_cars": "%1"
-    },
-    {
-      "name": "end_light",
-      "mirror": false,
-      "door_offset": "NONE",
-      "stage": "LIGHTS",
-      "skip_rendering_if_too_far": false,
-      "render_condition": "ALL",
-      "positions": [
-        [
-          0.0,
-          -144.0
-        ]
-      ],
-      "whitelisted_cars": "8",
+      "whitelisted_cars": "5",
       "blacklisted_cars": "%1"
     },
     {
@@ -7393,7 +4465,7 @@
           144.0
         ]
       ],
-      "whitelisted_cars": "8",
+      "whitelisted_cars": "5",
       "blacklisted_cars": "%1"
     },
     {
@@ -7409,7 +4481,7 @@
           144.0
         ]
       ],
-      "whitelisted_cars": "8",
+      "whitelisted_cars": "5",
       "blacklisted_cars": "%1"
     },
     {
@@ -7425,7 +4497,7 @@
           144.0
         ]
       ],
-      "whitelisted_cars": "8",
+      "whitelisted_cars": "5",
       "blacklisted_cars": "%1"
     },
     {
@@ -7441,7 +4513,7 @@
           0.0
         ]
       ],
-      "whitelisted_cars": "8",
+      "whitelisted_cars": "5",
       "blacklisted_cars": "%1"
     },
     {
@@ -7457,7 +4529,7 @@
           144.0
         ]
       ],
-      "whitelisted_cars": "8",
+      "whitelisted_cars": "5",
       "blacklisted_cars": "%1"
     },
     {
@@ -7473,7 +4545,7 @@
           144.0
         ]
       ],
-      "whitelisted_cars": "8",
+      "whitelisted_cars": "5",
       "blacklisted_cars": "%1"
     },
     {
@@ -7489,7 +4561,7 @@
           144.0
         ]
       ],
-      "whitelisted_cars": "8",
+      "whitelisted_cars": "5",
       "blacklisted_cars": "%1"
     },
     {
@@ -7505,7 +4577,7 @@
           144.0
         ]
       ],
-      "whitelisted_cars": "8",
+      "whitelisted_cars": "5",
       "blacklisted_cars": "%1"
     },
     {
@@ -7521,7 +4593,7 @@
           0.0
         ]
       ],
-      "whitelisted_cars": "8",
+      "whitelisted_cars": "5",
       "blacklisted_cars": "%1"
     },
     {
@@ -7537,7 +4609,7 @@
           0.0
         ]
       ],
-      "whitelisted_cars": "8",
+      "whitelisted_cars": "5",
       "blacklisted_cars": "%1"
     },
     {
@@ -7553,7 +4625,7 @@
           0.0
         ]
       ],
-      "whitelisted_cars": "8",
+      "whitelisted_cars": "5",
       "blacklisted_cars": "%1"
     },
     {
@@ -7569,7 +4641,7 @@
           0.0
         ]
       ],
-      "whitelisted_cars": "8",
+      "whitelisted_cars": "5",
       "blacklisted_cars": "%1"
     },
     {
@@ -7585,7 +4657,7 @@
           0.0
         ]
       ],
-      "whitelisted_cars": "8",
+      "whitelisted_cars": "5",
       "blacklisted_cars": "%1"
     },
     {
@@ -7601,7 +4673,7 @@
           0.0
         ]
       ],
-      "whitelisted_cars": "8",
+      "whitelisted_cars": "5",
       "blacklisted_cars": "%1"
     },
     {
@@ -7617,7 +4689,7 @@
           0.0
         ]
       ],
-      "whitelisted_cars": "8",
+      "whitelisted_cars": "5",
       "blacklisted_cars": "%1"
     },
     {
@@ -7633,7 +4705,7 @@
           0.0
         ]
       ],
-      "whitelisted_cars": "8",
+      "whitelisted_cars": "5",
       "blacklisted_cars": "%1"
     }
   ]
