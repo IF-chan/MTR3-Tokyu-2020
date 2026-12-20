@@ -1,7 +1,8 @@
 // Tokyu 3020 LED and Q1 seat overlay. Requires ANTE 1.1.0 train scripting.
 // Original body model: NonPlayerCharacter. This overlay does not replace it.
 include(Resources.id("mtrsteamloco:scripts/display_helper.js"));
-include(Resources.id("tokyu2020:scripts/led_geometry.js"));
+include(Resources.id(typeof TOKYU_MINI === "undefined"
+    ? "tokyu2020:scripts/led_geometry.js" : "tokyu2020:scripts/led_geometry_mini.js"));
 include(Resources.id("tokyu2020:scripts/minecraft_font.js"));
 include(Resources.id("tokyu2020:scripts/qseat.js"));
 

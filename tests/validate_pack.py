@@ -41,7 +41,7 @@ class Prototype(unittest.TestCase):
 
     def test_registration_and_model(self):
         self.assertEqual(load(PACK / 'pack.mcmeta')['pack']['pack_format'], 15)
-        self.assertEqual(len(self.trains), 1)
+        self.assertEqual(set(self.trains), {'tokyu_3020_8car_test', 'tokyu_3020_mini_8car_test'})
         self.assertEqual(self.train['color'], '47B2E6')
         self.assertEqual(self.train['script_files'], ['tokyu2020:scripts/led.js'])
         self.assertEqual([self.props[k] for k in ('length','width','door_max')], [19,2,11])
@@ -132,6 +132,49 @@ class Prototype(unittest.TestCase):
                         sign = 1 if name=='HEAD' else -1
                         self.assertGreater(sign*a[2],9)
                         self.assertGreater(sign*(c[0]-b[0]),0)
+
+    def test_mini_layout(self):
+        train = self.trains['tokyu_3020_mini_8car_test']
+        self.assertEqual(train['base_train_type'], 'k_train_mini')
+        self.assertEqual(train['script_files'], ['tokyu2020:scripts/led_mini.js'])
+        for key in ('model','texture_id','color','door_animation_type'):
+            self.assertEqual(train[key], self.train[key])
+        props = load(resource(train['model_properties']))
+        self.assertEqual([props[k] for k in ('length','width','door_max')], [9,2,11])
+        # Compare each mini car to the corresponding validated normal role.
+        # Car 6 is now a trailer, and car 7 inherits the single B pantograph.
+        source_cars = [1,2,3,4,5,3,6,8]
+        self.assertEqual(len(props['parts']),sum(len(self.cars[i]) for i in source_cars))
+        for i, source in enumerate(source_cars,1):
+            parts = [p for p in props['parts'] if p['whitelisted_cars']==str(i)]
+            self.assertEqual(len(parts),len(self.cars[source]))
+            for actual, original in zip(parts,self.cars[source]):
+                positions = []
+                for x,z in original['positions']:
+                    if abs(z)==80 or (abs(z)==120 and original['name']!='pantograph'):
+                        continue
+                    z = {-144:-64,144:64,-120:-52,120:52}.get(z,z)
+                    positions.append([x,z])
+                self.assertTrue(positions)
+                self.assertEqual(actual,dict(original,positions=positions,whitelisted_cars=str(i)),(i,actual['name']))
+
+    def test_mini_qseat_and_screens(self):
+        entry = (SCRIPTS/'led_mini.js').read_text(encoding='utf-8')
+        placement = json.loads(entry.split('var TOKYU_MINI = ',1)[1].split(';',1)[0])
+        self.assertEqual(placement['car'],3)
+        standard = load(SCRIPTS/'qseat.json')['layouts']
+        self.assertEqual(placement['layouts'],{k:[r for r in rows if r[2]==0] for k,rows in standard.items()})
+        def geometry(filename):
+            js = (SCRIPTS/filename).read_text(encoding='utf-8')
+            return {k:json.loads(v) for k,v in re.findall(r'TOKYU_(\w+)_HELPER = new DisplayHelper\((.*?)\);',js,re.S)}
+        normal, mini = geometry('led_geometry.js'), geometry('led_geometry_mini.js')
+        self.assertEqual(normal['SIDE'], mini['SIDE'])
+        for end,shift in [('HEAD',-5),('TAIL',5)]:
+            for slot in normal[end]['slots']:
+                for quad in slot['pos']:
+                    for v in quad:
+                        v[2] = round(v[2]+shift,8)
+            self.assertEqual(normal[end], mini[end])
 
     def test_atlas_against_source(self):
         if not SOURCE:

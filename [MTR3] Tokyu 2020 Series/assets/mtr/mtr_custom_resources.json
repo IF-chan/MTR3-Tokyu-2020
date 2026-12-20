@@ -23,6 +23,30 @@
       "script_files": [
         "tokyu2020:scripts/led.js"
       ]
+    },
+    "tokyu_3020_mini_8car_test": {
+      "name": "东急 3020 系 · 迷你 8 节验证车 (Q-Seat 1+2)",
+      "color": "47B2E6",
+      "description": "Tokyu 3020 Mini | Select 8 cars | H-A-T-Q1-Q2-T-B-E | NonPlayerCharacter | Requires ANTE",
+      "base_train_type": "k_train_mini",
+      "wikipedia_article": "https://en.wikipedia.org/wiki/Tokyu_2020_series",
+      "model": "mtr:tokyu_2020/tokyu_2020.bbmodel",
+      "texture_id": "mtr:tokyu_2020/tokyu_3020",
+      "model_properties": "mtr:tokyu_2020/properties_3020_mini_8car.json",
+      "gangway_connection_id": "mtr:textures/entity/sp1900",
+      "train_barrier_id": "",
+      "door_animation_type": "STANDARD",
+      "render_door_overlay": false,
+      "rider_offset": 0,
+      "speed_sound_base_id": "s_train",
+      "speed_sound_count": 42,
+      "door_sound_base_id": "sp1900",
+      "door_close_sound_time": 0.5,
+      "accel_sound_at_coast": false,
+      "const_playback_speed": false,
+      "script_files": [
+        "tokyu2020:scripts/led_mini.js"
+      ]
     }
   }
 }
